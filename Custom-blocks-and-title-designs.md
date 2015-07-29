@@ -104,7 +104,7 @@ Before becoming fully functional, a block goes through a series of lifecycle eve
 
 Opportunities to perform block initialization logic exist at the `created`, `ready`, and `attached` stages. In general, `ready` is the most useful callback; it executes earlier than `attached`, and, unlike `created`, it allows you to access any of the block’s child elements. Depending on your block’s design, though, each can be useful. All lifecycle callbacks are optional. 
 
-Atavist maintains client-side APIs your block can use. At present, there are two: the Library API and the In View API, both useful in block initialization logic. For more information, see [Atavist APIs](#).
+Atavist maintains client-side APIs your block can use. At present, there are two: the Library API and the In View API, both useful in block initialization logic. For more information, see [[Atavist APIs|Custom-blocks-and-title-designs#atavist-apis]].
 
 ## Declared properties
 
@@ -261,8 +261,8 @@ Cropped and scaled images can be produced only from assets uploaded to the “Im
 
 Title design development employs nearly all the same concepts as block development, from the way markup is written, custom element registration is handled, and fields are defined. Title design development differs from the development of blocks, though, in two important ways: 
 
-1. **Project and section data binding**. Title designs can use the `atavist-story-data` subcomponent to bind text that appears on title designs to project data: a project’s title, subtitle, byline, or description. Likewise, images can use the `data_key='title_page'` attribute to indicate an image is to be used to represent a project in certain contexts, like the My Projects page. To learn more, see [atavist-story-data](#) and [Binding to project and section data with `data_key`](#). 
-2. **Defining certain styles**. A title design appears within two environments: in a published reader project, and in the title designer previewer within the Atavist editor. Some additional work must be done to make title designs take stylistic cues from a user’s chosen theme, as well as to ensure a title design looks right when previewed in the Atavist editor. See [Defining title design styles](#) below. 
+1. **Project and section data binding**. Title designs can use the `atavist-story-data` subcomponent to bind text that appears on title designs to project data: a project’s title, subtitle, byline, or description. Likewise, images can use the `data_key='title_page'` attribute to indicate an image is to be used to represent a project in certain contexts, like the My Projects page. To learn more, see [[atavist-story-data|Custom-blocks-and-title-designs#atavist-story-data-within-title-designs-only]] and [[Binding to project and section data with `data_key`|Custom-blocks-and-title-designs#binding-to-project-and-section-data-with-data_key]]. 
+2. **Defining certain styles**. A title design appears within two environments: in a published reader project, and in the title designer previewer within the Atavist editor. Some additional work must be done to make title designs take stylistic cues from a user’s chosen theme, as well as to ensure a title design looks right when previewed in the Atavist editor. See [[Defining title design styles|Custom-blocks-and-title-designs#defining-title-design-styles]] below. 
 
 ## Defining title design styles
 
@@ -398,7 +398,7 @@ A basic image subcomponent, designed to work together with Atavist’s file uplo
 Properties: 
 
 - key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
-- data_key (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page`. See [Binding to project and section data with `data_key`](#).
+- data_key (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page`. See [[Binding to project and section data with `data_key`|Custom-blocks-and-title-designs#binding-to-project-and-section-data-with-data_key]].
 - use_as_background: A boolean-like string (“true” or “false”). If true, the image will used as the subcomponent’s `background-image` property. If false, an `img` tag will be loaded into the subcomponent. When true, the subcomponent will have no intrinsic dimensions. 
 
 ### atavist-audio
@@ -438,7 +438,7 @@ A subcomponent that allows for configurable background-appropriate fills, like i
 Properties: 
 
 - key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
-- data_key (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page``. See [Binding to project and section data with `data_key`](#).
+- data_key (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page``. See [[Binding to project and section data with `data_key`|Custom-blocks-and-title-designs#binding-to-project-and-section-data-with-data_key]].
 
 ### atavist-caption
 
@@ -468,7 +468,7 @@ A special subcomponent, meant only for title designs, which binds its text conte
 Properties: 
 
 - key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
-- data_key (required) — A string specifying which piece of project or section data the element binds to. Possible values are `title`, `subtitle`, `description`, and `byline`. See [Binding to project and section data with `data_key`](#).
+- data_key (required) — A string specifying which piece of project or section data the element binds to. Possible values are `title`, `subtitle`, `description`, and `byline`. See [[Binding to project and section data with `data_key`|Custom-blocks-and-title-designs#binding-to-project-and-section-data-with-data_key]].
 
 
 # Field types
