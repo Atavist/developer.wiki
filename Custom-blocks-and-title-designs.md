@@ -398,7 +398,7 @@ A basic image subcomponent, designed to work together with Atavist’s file uplo
 Properties: 
 
 - key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
-- data_key (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page``. See [Binding to project and section data with `data_key`](#).
+- data_key (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page`. See [Binding to project and section data with `data_key`](#).
 - use_as_background: A boolean-like string (“true” or “false”). If true, the image will used as the subcomponent’s `background-image` property. If false, an `img` tag will be loaded into the subcomponent. When true, the subcomponent will have no intrinsic dimensions. 
 
 ### atavist-audio
@@ -604,7 +604,7 @@ The `onceInView` method, called on the block itself, takes one parameter: either
 The `offset` value sets a tripwire, effectively, determining where the top of the block is in relationship to the top of the scrolling context when the callback is fired. A value of 0 means the top of the block hits the top of the scrolling context. The `offset` property can accept a few types of values: 
 
 - Numbers — Positive numbers move the threshold _down_ from the top of the viewport. E.g., a value of 200 would set the threshold at 200 pixels below the top of the scrolling context. 
-- Percentage strings — A value of `’50%’` would set the threshold halfway down the scrolling context. 
+- Percentage strings — A value of `'50%'` would set the threshold halfway down the scrolling context. 
 - ‘bottom-in-view’ — A special keyword, which triggers the callback function when the bottom of the block touches the bottom of the viewport. 
 - Function — A function that sets the offset value. It must return a number. 
 
