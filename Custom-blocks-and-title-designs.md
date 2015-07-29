@@ -66,25 +66,27 @@ Blocks are web components. In order to create blocks as web components, Atavist 
 
 Let’s look at a basic example of custom element registration: 
 
-	Polymer({
-		properties: {
-			text_color: String,
-			value: '#ff0000',
-			observer: 'text_colorChanged'
-		},
-		text_colorChanged: function(val) {
-			this.querySelector('p').style.color = val;
-		},
-		created: function() {
-			// `created` lifecycle callback
-		},
-		ready: function() {
-			// 	`ready` lifecycle callback
-		},
-		attached: function() {
-			// `attached` lifecycle callback
-		}
-	});
+```javascript
+Polymer({
+	properties: {
+		text_color: String,
+		value: '#ff0000',
+		observer: 'text_colorChanged'
+	},
+	text_colorChanged: function(val) {
+		this.querySelector('p').style.color = val;
+	},
+	created: function() {
+		// `created` lifecycle callback
+	},
+	ready: function() {
+		// 	`ready` lifecycle callback
+	},
+	attached: function() {
+		// `attached` lifecycle callback
+	}
+});
+```
 
 There are, essentially, two things going on here: 
 
@@ -110,18 +112,20 @@ A block can declare one or more public _properties_, defined in the `properties`
 
 A map block’s properties object might look like this: 
 
-	properties: {
-		marker_color: {
-			type: String,
-			value: '#ff0000',
-			observer: 'marker_colorChanged'
-		},
-		points: {
-			type: Array,
-			value: function() { return []; },
-			observer: 'pointsChanged'
-		}
+```javascript
+properties: {
+	marker_color: {
+		type: String,
+		value: '#ff0000',
+		observer: 'marker_colorChanged'
+	},
+	points: {
+		type: Array,
+		value: function() { return []; },
+		observer: 'pointsChanged'
 	}
+}
+```
 
 From this properties object, one can infer the block’s API: the user can add points to the map and can adjust the colors of the map markers. 
 
@@ -133,10 +137,12 @@ Individual properties require a `type`, and may also have a `value` and `observe
 
 When a property changes and its observer method is called, the new and old value of the property are passed in as arguments: 
 
-	text_colorChanged: function(newValue, oldValue) {
-		this.querySelector('p').style.color = newValue;
-		console.log('The old value was', oldValue);
-	}
+```javascript
+text_colorChanged: function(newValue, oldValue) {
+	this.querySelector('p').style.color = newValue;
+	console.log('The old value was', oldValue);
+}
+```
 
 From within any of a block’s methods — lifecycle events handlers, property observer callbacks, and any other methods you define on the block’s prototype — you can access the value of a property with `this.property_name`. 
 
@@ -144,17 +150,19 @@ From within any of a block’s methods — lifecycle events handlers, property o
 
 When creating a new custom element, you can define values for a handful of Atavist-specific properties. These are defined on the prototype object, alongside the `properties` object and lifecycle callbacks, like this: 
 
-	Polymer({
-		alignments: ['center', 'left', 'right'],
-		properties: {
-			marker_color: {
-				type: String,
-				value: '#ff0000',
-				observer: 'marker_colorChanged'
-			}
-		},
-		…
-	});
+```javascript
+Polymer({
+	alignments: ['center', 'left', 'right'],
+	properties: {
+		marker_color: {
+			type: String,
+			value: '#ff0000',
+			observer: 'marker_colorChanged'
+		}
+	},
+	…
+});
+```
 
 - alignments (type: Array) — Pass in an array containing a list of alignment options the block supports. Accepted values are `left`, `right`, `center`, and `full`. If this property is not defined on your block, all alignment options will be supported by default. Does not apply to title designs.
 - default_alignment (type: String) — Pass in a string naming the alignment option the block should default to when first inserted by a user into a project. Accepted values are `left`, `right`, `center`, and `full`. If this property is not defined on your block, `center` is used by default. Does not apply to title designs.
@@ -165,23 +173,27 @@ When creating a new custom element, you can define values for a handful of Atavi
     
 The Sass field determines your block’s styles. Style rules defined in this field are namespaced. If your block includes a paragraph element, for example, you can safely define a style rule like so, without fear of contaminating the Atavist editor or published project environments in which the block will exist: 
 
-	p {
-		color: #ff0000;
-	}
+```sass
+p {
+	color: #ff0000;
+}
+```
 
 This namespacing is achieved via Sass. When a CSS stylesheet for the block is compiled, the contents of the Sass field will be nested within a block-specific selector, like this: 
 
-	.custom-element-12345 {
+```sass
+.custom-element-12345 {
 
-		/* contents of Sass field begin here */
+	/* contents of Sass field begin here */
 
-		p {
-			color: #ff000;
-		}
-
-		/* contents of Sass field end here */
-
+	p {
+		color: #ff000;
 	}
+
+	/* contents of Sass field end here */
+
+}
+```
 
 A few things to keep in mind when writing styles in the Sass field: 
 
@@ -208,18 +220,20 @@ After inserting a block into a project in the Atavist editor, you can click its 
 
 If your block has a `title_text` property (a string of text) and a `text_color` property (a color value), your fields definition JSON might look like this: 
 
-	{
-		"title_text": {
-			"type": "text",
-			"label": "Title Text",
-			"placeholder": "Write a title..."
-		},
-		"text_color": {
-			"type": "colorpicker",
-			"label": "Text color",
-			"default": "#ff0000"
-		}
+```json
+{
+	"title_text": {
+		"type": "text",
+		"label": "Title Text",
+		"placeholder": "Write a title..."
+	},
+	"text_color": {
+		"type": "colorpicker",
+		"label": "Text color",
+		"default": "#ff0000"
 	}
+}
+```
 
 The keys used here — `title_text` and `text_color` — match _exactly_ the respective property names of the block. Within each field definition, the `type` property defines what type of form element is displayed in the block editing sidebar and `label` property defines what helper label appears below the field. Beyond that, each field type supports its own properties. 
 
@@ -269,9 +283,11 @@ Instead, a helper class can be applied to the appropriate element. Helper classe
 
 To use a helper class, apply it within your title design’s markup. Making an `h1` element’s color match the color of body text within a project, for example, might look like this: 
 
-	<h1 class="atavist-cover-text-color">
-		<atavist-story-data key="the_title" data_key="title" placeholder="Write a title…"></atavist-story-data>
-	</h1>
+```html
+<h1 class="atavist-cover-text-color">
+	<atavist-story-data key="the_title" data_key="title" placeholder="Write a title…"></atavist-story-data>
+</h1>
+```
 
 For a full list of available helper classes, see [Title design helper classes reference]().
 
@@ -279,11 +295,15 @@ For a full list of available helper classes, see [Title design helper classes re
 
 Subcomponents are Atavist-created Polymer elements designed to make working with media types and story data easier. To use a subcomponent, include it in your block’s markup, like this: 
 
-	<atavist-image key='primary_image' use_as_background='true'></atavist-image>
+```html
+<atavist-image key='primary_image' use_as_background='true'></atavist-image>
+```
 
 Or like this: 
 
-	<p is='atavist-caption' key='the_caption'></p>
+```html
+<p is='atavist-caption' key='the_caption'></p>
+```
 
 Some subcomponents, like `atavist-image` above, are custom elements with their own tag names. Others, like `atavist-caption` above, are custom elements that extend existing elements, like the humble `<p>`. Custom elements that extend existing elements are declared in markup using the `is=` syntax. 
 
@@ -297,38 +317,48 @@ Furthermore, if the subcomponent supports editing, from within the Atavist edito
 
 Take the example of a caption, which might be defined from within a block’s markup like this: 
 
-	<p is='atavist-caption' key='the_caption'></p>
+```html
+<p is='atavist-caption' key='the_caption'></p>
+```
 
 Within the block’s [custom element registration](#), that caption must have a corresponding property, including a `notify: true` key-value pair, like this: 
 
-	properties: {
-		the_caption: {
-			type: String,
-			notify: true
-		}
+```javascript
+properties: {
+	the_caption: {
+		type: String,
+		notify: true
 	}
+}
+```
 
 Employing an `atavist-image` element is similar. The markup might look like this:
 
-	<atavist-image key='primary_image' use_as_background='true'></atavist-image>
+```html
+<atavist-image key='primary_image' use_as_background='true'></atavist-image>
+```
 
 And a corresponding property, defined within the block’s custom element registration, might look like this: 
 
-	properties: {
-		primary_image: {
-			type: Object,
-			notify: true
-		}
+```javascript
+properties: {
+	primary_image: {
+		type: Object,
+		notify: true
 	}
+}
+```
 
 An image will typically have an associated file uploader within its editing sidebar. Defining that uploader field might look like this (notice the use, again, of the `primary_image` key): 
 
-	"primary_image": {
-		"label": "Image",
-		"type": "file",
-		"file_type": "image",
-		"focalpoint": "true"
-	} 
+```json
+"primary_image": {
+	"label": "Image",
+	"type": "file",
+	"file_type": "image",
+	"focalpoint": "true"
+} 
+```
 
 ## Binding to project and section data with `data_key`
 
@@ -343,9 +373,11 @@ For these text-based pieces of data, the binding works two ways. If a user sets 
 
 Binding an `h1` element to a project’s title might look like this in markup: 
 
-	<h1>
-		<atavist-story-data key="the_title" data_key="title"></atavist-story-data>
-	</h1>
+```html
+<h1>
+	<atavist-story-data key="the_title" data_key="title"></atavist-story-data>
+</h1>
+```
 
 Note that both `data_key` and `key` are used. Even with `data_key` present, the `key` attribute is still necessary to facilitate the title design’s storing of data. 
 
@@ -353,7 +385,9 @@ The `atavist-image` and `atavist-multi-background` elements support binding to `
 
 Binding an `atavist-image` element to the `title_page` key might look like this in markup: 
 
-	<atavist-image use_as_background="true" key="background_image" data_key="title_page"></atavist-image>
+```html
+<atavist-image use_as_background="true" key="background_image" data_key="title_page"></atavist-image>
+```
 
 ## Subcomponent reference
 
@@ -444,97 +478,110 @@ Custom blocks support several input types. Below are usage examples.
 
 ### Text input 
 
-	{
-		"label": "Text label",
-		"type": "text",
-		"placeholder": "Write something…" // optional
-	}
+```json
+{
+	"label": "Text label",
+	"type": "text",
+	"placeholder": "Write something…" // optional
+}
+```
 
 
 ### Text area
 
-	{
-	    "label": "Text area label",
-	    "type": "textarea",
-	    "placeholder": "Write something longer…" // optional
-	}
+```json
+{
+    "label": "Text area label",
+    "type": "textarea",
+    "placeholder": "Write something longer…" // optional
+}
+```
 
 
 ### Select menu
 
-	{
-	    "type": "select",
-	    "label": "Dropdown menu label",
-	    "data": { 
-	      "key_data_value1": "Key Label 1",  
-	      "key_data_value2": "Key Label 2"
-	    },
-	    "default": "key_data_value2"
-	}
-
+```json
+{
+    "type": "select",
+    "label": "Dropdown menu label",
+    "data": { 
+      "key_data_value1": "Key Label 1",  
+      "key_data_value2": "Key Label 2"
+    },
+    "default": "key_data_value2"
+}
+```
 
 ### Checkbox
 The value of the checkbox will be transmitted as 0 or 1. 
 
-	{
-		"label": "Checkbox Label",
-		"type": "checkbox"
-	}
+```json
+{
+	"label": "Checkbox Label",
+	"type": "checkbox"
+}
+```
 
 
 ### Number input
 
-	{
-		"label": "Number label",
-		"type": "number",
-		"min": 0, // minimum number. (default: 0)
-		"max": 6, // maximum number. (default: 6)
-		"step": "any" // optional numeric step. (default: "any")
-	}
-
+```json
+{
+	"label": "Number label",
+	"type": "number",
+	"min": 0, // minimum number. (default: 0)
+	"max": 6, // maximum number. (default: 6)
+	"step": "any" // optional numeric step. (default: "any")
+}
+```
 
 ### Range/slider
 
-	{
-	  "label": "Range/slider element",
-	  "type": "range",
-	  "min": "1", // minimum value for range. (default: 0)
-	  "max": "4", // maximum value for range. (default: 100)
-	  "step": 1, // step interval, e.g. how many draggable positions exist on the slider. (default: 1)
-	  "use_ticks": true, // optional: whether or not to show ticks on the slider. (default: true)
-	  "tick_min_label": "Small",  // optional: tick_min_label & tick_max_label, which together trigger unitless labels at the left and right positions
-	  "tick_max_label": "Large",
-	  "tick_interval": "2", // optional: when current step modulo this number is zero, creates a tick. (default: tick_interval is automatically generated.)
-	}
-
+```json
+{
+	"label": "Range/slider element",
+	"type": "range",
+	"min": "1", // minimum value for range. (default: 0)
+	"max": "4", // maximum value for range. (default: 100)
+	"step": 1, // step interval, e.g. how many draggable positions exist on the slider. (default: 1)
+	"use_ticks": true, // optional: whether or not to show ticks on the slider. (default: true)
+	"tick_min_label": "Small",  // optional: tick_min_label & tick_max_label, which together trigger unitless labels at the left and right positions
+	"tick_max_label": "Large",
+	"tick_interval": "2" // optional: when current step modulo this number is zero, creates a tick. (default: tick_interval is automatically generated.)
+}
+```
 
 ### Color picker
 Returns a hex code string by default.
 
-	{
-		"label": "Color label",		
-		"type": "colorpicker",
-		"use_rgba": false // whether to display an opacity slider and return RGBA values (default: false)
-	}
-
+```json
+{
+	"label": "Color label",		
+	"type": "colorpicker",
+	"use_rgba": false // whether to display an opacity slider and return RGBA values (default: false)
+}
+```
 
 ### File uploader
 
-	{
-		"label": "Image label",
-		"type": "file",
-		"file_type" : "image", // can be "image", "document", "audio", "video". default is "image"
-		"focalpoint" : true // optional: for image uploaders, whether or not to include a focal point picker UI
-	}
-
+```json
+{
+	"label": "Image label",
+	"type": "file",
+	"file_type" : "image", // can be "image", "document", "audio", "video". default is "image"
+	"focalpoint" : true // optional: for image uploaders, whether or not to include a focal point picker UI
+}
+```
 
 ### Multi-video
 Designed to be used with the `atavist-multi-video` subcomponent.
 
-	{
-      "label": "Multi video label",
-      "type": "video"
-    }
+```json
+{
+	"label": "Multi video label",
+	"type": "video"
+}
+```
 
 # Atavist APIs
 
