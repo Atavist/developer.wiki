@@ -612,18 +612,22 @@ If a function is passed into the `onceInView` method, a default `offset` value i
 
 Using the `onceInView` method by passing in a function might look like this: 
 
-	this.onceInView(function() {
-		this.style.opacity = 1;
-	});
+```javascript
+this.onceInView(function() {
+	this.style.opacity = 1;
+});
+```
 
 Using it with an object might look like this: 
 
-	this.onceInView({
-		handler: function() {
-			this.style.opacity = 1;
-		},
-		offset: '50%'
-	});
+```javascript
+this.onceInView({
+	handler: function() {
+		this.style.opacity = 1;
+	},
+	offset: '50%'
+});
+```
 
 ### whenInView
 
@@ -636,64 +640,70 @@ The method takes two parameters:
 
 The method laid bare — with the callbacks stubbed out and the default offset array in place — looks like this: 
 
-	this.whenInView({
-		enter: function() {
-			// Executed when the block is _just about_ to be scrolled into view
-		},
-		entered: function() {
-			// The entirety of the block’s height has been scrolled into view
-		},
-		exit: function() {
-			// The block is just starting to be scrolled out of view
-		},
-		exited: function() {
-			// The entirety of the block’s height has been scrolled out of view
+```javascript
+this.whenInView({
+	enter: function() {
+		// Executed when the block is _just about_ to be scrolled into view
+	},
+	entered: function() {
+		// The entirety of the block’s height has been scrolled into view
+	},
+	exit: function() {
+		// The block is just starting to be scrolled out of view
+	},
+	exited: function() {
+		// The entirety of the block’s height has been scrolled out of view
+	}
+}, [{
+		down: 'enter',
+		up: 'exited',
+		offset: '100%'
+	}, {
+		down: 'entered',
+		up: 'exit',
+		offset: 'bottom-in-view'
+	}, {
+		down: 'exit',
+		up: 'entered',
+		offset: 0
+	}, {
+		down: 'exited',
+		up: 'enter',
+		offset: function() {
+			return -this.adapter.outerHeight();
 		}
-	}, [{
-			down: 'enter',
-			up: 'exited',
-			offset: '100%'
-		}, {
-			down: 'entered',
-			up: 'exit',
-			offset: 'bottom-in-view'
-		}, {
-			down: 'exit',
-			up: 'entered',
-			offset: 0
-		}, {
-			down: 'exited',
-			up: 'enter',
-			offset: function() {
-				return -this.adapter.outerHeight();
-			}
-	}]);
+}]);
+```
 
 When calling `whenInView`, you can specify only those callbacks that you need. To execute a function whenever a block appears in view, you can do something like this: 
 
-	this.whenInView({
-		enter: function() {
-			console.log('I\'m in view!');
-		}
-	});
+```javascript
+this.whenInView({
+	enter: function() {
+		console.log('I\'m in view!');
+	}
+});
+```
 
 If you wanted to execute a function with a custom offset — say, whenever the first 10 pixels of a block appear in view — you could do something like this: 
 
-	this.whenInView({
-		enter: function() {
-			console.log('I\'m in view!');
+```javascript
+this.whenInView({
+	enter: function() {
+		console.log('I\'m in view!');
+	}
+}, [{
+		down: 'enter',
+		offset: function() {
+			return this.context.innerHeight() - 10;
 		}
-	}, [{
-			down: 'enter',
-			offset: function() {
-				return this.context.innerHeight() - 10;
-			}
-		},{
-			up: 'enter',
-			offset: function() {
-				return -this.adapter.outerHeight() + 10;
-			}
-	}]);
+	},{
+		up: 'enter',
+		offset: function() {
+			return -this.adapter.outerHeight() + 10;
+		}
+}]);
+```
 
 A few things to keep in mind when defining a custom offset array: 
 
