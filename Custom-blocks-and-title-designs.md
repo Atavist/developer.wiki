@@ -163,3 +163,114 @@ When creating a new custom element, you can define values for a handful of Atavi
 
 # Styles (Sass)
     
+The Sass field determines your block’s styles. Style rules defined in this field are namespaced. If your block includes a paragraph element, for example, you can safely define a style rule like so, without fear of contaminating the Atavist editor or published project environments in which the block will exist: 
+
+	p {
+		color: #ff0000;
+	}
+
+This namespacing is achieved via Sass. When a CSS stylesheet for the block is compiled, the contents of the Sass field will be nested within a block-specific selector, like this: 
+
+	.custom-element-12345 {
+
+		/* contents of Sass field begin here */
+
+		p {
+			color: #ff000;
+		}
+
+		/* contents of Sass field end here */
+
+	}
+
+A few things to keep in mind when writing styles in the Sass field: 
+
+- If you know CSS but aren’t familiar with Sass, don’t worry. Anything that’s valid CSS is valid Sass. 
+- To reference the block element itself, use the `&` character, like this: 
+
+    	& {
+		    background-color: #f9f9f9;
+		    border: 1px solid #333333;
+	    }
+
+- The `&` character can also stand in for the block element with complex selectors. For example, to define a block style specific to the Atavist editor environment, you can use the `.page-compose` class (which appears on the body element within the Atavist editor) and the `&` character, like this: 
+
+    	.page-compose & {
+		    background-color: #ffffff;
+		    border: 1px solid #777777;
+	    }
+
+- The Sass field accepts all valid Sass, but because the contents of the Sass field, when compiled, are nested within another rule (one that uses a selector specific to the block type), `mixin` definitions and control directives (like `@if` and `@else`) aren’t allowed. Sass variables can safely be defined and used, though. 
+
+# Editable field definition (JSON)
+
+After inserting a block into a project in the Atavist editor, you can click its “Edit” button to reveal an editing sidebar. Here you’ll find fields you can manipulate to change the block. If it’s an image block, you’ll see an image uploader. If it’s a Giphy block, you’ll see a field where you can type in a search term. The fields you see are defined by the block via JSON. Each field corresponds one-to-one with a public property, defined in the block’s `properties` object (see Declared Properties in Custom element registration, above). When a user changes the value of a field — e.g., by uploading an image or by entering a new search term — the corresponding property on the block changes. (If an observer method is associated with the property, that method is called. This chain of events accounts for a user’s impression that edits made in the left sidebar are reflected instantly in the block.)
+
+If your block has a `title_text` property (a string of text) and a `text_color` property (a color value), your fields definition JSON might look like this: 
+
+	{
+		"title_text": {
+			"type": "text",
+			"label": "Title Text",
+			"placeholder": "Write a title..."
+		},
+		"text_color": {
+			"type": "colorpicker",
+			"label": "Text color",
+			"default": "#ff0000"
+		}
+	}
+
+The keys used here — `title_text` and `text_color` — match _exactly_ the respective property names of the block. Within each field definition, the `type` property defines what type of form element is displayed in the block editing sidebar and `label` property defines what helper label appears below the field. Beyond that, each field type supports its own properties. 
+
+To learn what field types are supported and how to use them, see [Field types](). 
+
+Most field types support a `default` property, which sets the field’s value if none is present. Because fields correspond with block properties, and because block properties set their own defaults, `default` isn’t of much use. As soon as a user clicks a block’s “Edit” button and the sidebar appears, the fields present will pull in values from the block’s various properties. If a user hasn’t touched a particular property, the block’s default, not the form element’s default, will take effect. 
+
+## Field definition validation
+
+The field definition JSON must be valid. To check if yours is, click the “Is Your JSON valid?” button. To see a preview of what your fields will look like, click the “Preview Fields” button, and a modal with fields as you’ve defined them will appear. 
+
+# Images and other assets
+
+It’s possible to include images and other assets in your block by uploading them in the “Images” or “Other assets” areas of the block editor. These assets, unlike any user-uploaded assets associated with something like the `atavist-image` subcomponent, will be the same for each instantiation of the block. You can then reference paths to the assets from within the HTML or Sass fields. 
+
+When uploading an asset, specify a unique key. Then, in your HTML or Sass, use `{{= =}}` tags to reference the path to the asset. If your unique key is `logo_svg`, you’d reference its path like this: `{{= logo_svg =}}`. 
+
+When referencing an uploaded image file, you can reference the raw asset in the same way — `{{= my_image =}}` — _or_ you could use Atavist’s image-processing service to generate a cropped or scaled asset. An image cropped to 500 x 500 pixels, for example, would look like this: 
+
+    {{= mykey_crop~500x500 =}}
+
+Cropped and scaled images can be produced only from assets uploaded to the “Images” area. To learn more about cropping and scaling assets, see [Images Derivatives](http://help.atavist.com/adk:image-derivatives). 
+
+# Developing title designs
+
+Title design development employs nearly all the same concepts as block development, from the way markup is written, custom element registration is handled, and fields are defined. Title design development differs from the development of blocks, though, in two important ways: 
+
+1. **Project and section data binding**. Title designs can use the `atavist-story-data` subcomponent to bind text that appears on title designs to project data: a project’s title, subtitle, byline, or description. Likewise, images can use the `data_key='title_page'` attribute to indicate an image is to be used to represent a project in certain contexts, like the My Projects page. To learn more, see [atavist-story-data](#) and [Binding to project and section data with `data_key`](#). 
+2. **Defining certain styles**. A title design appears within two environments: in a published reader project, and in the title designer previewer within the Atavist editor. Some additional work must be done to make title designs take stylistic cues from a user’s chosen theme, as well as to ensure a title design looks right when previewed in the Atavist editor. See [Defining title design styles](#) below. 
+
+## Defining title design styles
+
+There are two things to keep in mind when defining styles for a title design. First, certain accommodations need to be made for the title design to be rendered correctly in the title design previewer within the Atavist editor. Second, any title design styles that should be inherited from or defined by a user’s chosen theme should be implemented not with hardcoded Sass style rules, but with helper classes set on elements in the title design’s markup. 
+
+### Supporting the title design previewer
+
+The Atavist editor’s title design previewer, which renders a scaled-down but accurate depiction of a user’s chosen title design, isn’t an iframe as you might expect. It’s a regular `<div>`, drawn at roughly the size of a viewport, and shrunk down with `transform: scale()`. That means viewport-specific style rules won’t be properly applied. This has a few common implications: 
+
+- `vh` and `vw` units won’t be rendered correctly. Because the title design will be slotted into a `<div>` with a defined height value, percentage units work: `height: 100%` instead of `height: 100vh`. 
+- Viewport-based media queries aren’t applied properly. To get around that, a `.small-breakpoint` class is appended to the Atavist editor `body` element when a user previews a title design using the “Mobile” size. 
+
+### Title design helper classes
+
+Title designs are meant to work across user-defined themes, inheriting typographical styles, colors, spacing, and alignment values from the projects in which they’re deployed. That means, in certain cases, that style properties shouldn’t be hardcoded as a style rule defined in a title design’s Sass. A `font-family` specified there, for example, might clash with the type styles of a project’s theme. 
+
+Instead, a helper class can be applied to the appropriate element. Helper classes exist for a variety of styles: text color, background color, heading sizes, text column width and alignment, and more. 
+
+To use a helper class, apply it within your title design’s markup. Making an `h1` element’s color match the color of body text within a project, for example, might look like this: 
+
+	<h1 class="atavist-cover-text-color">
+		<atavist-story-data key="the_title" data_key="title" placeholder="Write a title…"></atavist-story-data>
+	</h1>
+
+For a full list of available helper classes, see [Title design helper classes reference]().
