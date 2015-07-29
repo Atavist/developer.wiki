@@ -62,4 +62,104 @@ For more information about subcomponents and how to use them, see [Subcomponents
 
 Blocks are web components. In order to create blocks as web components, Atavist uses Google’s [Polymer library](https://www.polymer-project.org), which requires that custom elements be defined a certain way via JavaScript. That happens here. This means that, though it sits alongside the HTML and Sass fields, the JavaScript field isn’t merely “the JavaScript field”: it’s where the custom element is registered, which is necessary for it to work. This field can’t be blank.
 
+(If you’re interested in the Polymer library and would like a deeper understanding of custom element registration, it’s worth reading Polymer’s docs, particularly the sections on [registration and lifecycle](https://www.polymer-project.org/1.0/docs/devguide/registering-elements.html) and [declared properties](https://www.polymer-project.org/1.0/docs/devguide/properties.html).)
+
+Let’s look at a basic example of custom element registration: 
+
+	Polymer({
+		properties: {
+			text_color: String,
+			value: '#ff0000',
+			observer: 'text_colorChanged'
+		},
+		text_colorChanged: function(val) {
+			this.querySelector('p').style.color = val;
+		},
+		created: function() {
+			// `created` lifecycle callback
+		},
+		ready: function() {
+			// 	`ready` lifecycle callback
+		},
+		attached: function() {
+			// `attached` lifecycle callback
+		}
+	});
+
+There are, essentially, two things going on here: 
+
+1. Block initialization logic, as handled by the lifecycle callbacks `created`, `ready`, and `attached`
+2. Declared property management, as handled by the `properties` object and any associated `observer` callbacks (`text_colorChanged`, in the above example)
+
+## Block initialization
+
+Before becoming fully functional, a block goes through a series of lifecycle events. It works like this: 
+
+- The top-level block element is created in memory. The `created` callback is executed. 
+- The block’s child nodes — its “local DOM” — are added to the top-level node. 
+- The block’s `ready` callback is executed. If the block’s local DOM includes any Polymer elements, the block’s `ready` callback will wait for all child Polymer elements to execute _their_ `ready` callbacks before executing its own.
+- The block is attached to the DOM tree and its `attached` callback is executed. (The `attached` callback is executed whenever the block is attached to the DOM. If a block is dynamically moved around the DOM, as happens in the Atavist editor when adjusting a block’s position in a project, `attached` will execute again when the block is inserted at its new position.)
+
+Opportunities to perform block initialization logic exist at the `created`, `ready`, and `attached` stages. In general, `ready` is the most useful callback; it executes earlier than `attached`, and, unlike `created`, it allows you to access any of the block’s child elements. Depending on your block’s design, though, each can be useful. All lifecycle callbacks are optional. 
+
+Atavist maintains client-side APIs your block can use. At present, there are two: the Library API and the In View API, both useful in block initialization logic. For more information, see [Atavist APIs](#).
+
+## Declared properties
+
+A block can declare one or more public _properties_, defined in the `properties` object as part of the block’s registration. Public properties essentially define a block’s API, indicating which aspects of the block exist to be edited by users. Properties can also come with _observers_, or functions that are executed whenever the property changes. If my `text_color` property changes from `red` to `green`, it’s the observer function that’s responsible for updating the block’s appearance. 
+
+A map block’s properties object might look like this: 
+
+	properties: {
+		marker_color: {
+			type: String,
+			value: '#ff0000',
+			observer: 'marker_colorChanged'
+		},
+		points: {
+			type: Array,
+			value: function() { return []; },
+			observer: 'pointsChanged'
+		}
+	}
+
+From this properties object, one can infer the block’s API: the user can add points to the map and can adjust the colors of the map markers. 
+
+Individual properties require a `type`, and may also have a `value` and `observer`: 
+
+- type (required): The property’s data type. Accepted values are Boolean, Date, Number, String, Array or Object
+- value: The property’s default value. `value` can be a function that returns a value. In fact, to avoid issues of prototypal inheritance, if the value is meant to be an object or array unique to the block (as is the case with `points` in the above example), the `value` _should_ be a function that returns an object or array. 
+- observer: The name of the method, expressed as a string, to be called when the value of the property changes. 
+
+When a property changes and its observer method is called, the new and old value of the property are passed in as arguments: 
+
+	text_colorChanged: function(newValue, oldValue) {
+		this.querySelector('p').style.color = newValue;
+		console.log('The old value was', oldValue);
+	}
+
+From within any of a block’s methods — lifecycle events handlers, property observer callbacks, and any other methods you define on the block’s prototype — you can access the value of a property with `this.property_name`. 
+
+## Other properties
+
+When creating a new custom element, you can define values for a handful of Atavist-specific properties. These are defined on the prototype object, alongside the `properties` object and lifecycle callbacks, like this: 
+
+	Polymer({
+		alignments: ['center', 'left', 'right'],
+		properties: {
+			marker_color: {
+				type: String,
+				value: '#ff0000',
+				observer: 'marker_colorChanged'
+			}
+		},
+		…
+	});
+
+- alignments (type: Array) — Pass in an array containing a list of alignment options the block supports. Accepted values are `left`, `right`, `center`, and `full`. If this property is not defined on your block, all alignment options will be supported by default. Does not apply to title designs.
+- default_alignment (type: String) — Pass in a string naming the alignment option the block should default to when first inserted by a user into a project. Accepted values are `left`, `right`, `center`, and `full`. If this property is not defined on your block, `center` is used by default. Does not apply to title designs.
+- draggableInEditor (Type: Boolean) — If `true`, when users reposition your block in the Atavist editor by dragging it, the actual block node and its contents will be used as the dragged object. If `false`, a lightweight placeholder element will be used. Certain complex blocks (e.g., those that include iframes) perform poorly when dragged; in such cases, `false` should be used. If this property is not defined on your block, its default value is `true`. Does not apply to title designs.
+- is (Type: String) — If you’re familiar with Polymer, you know that specifying the `is` property, which gives a custom element’s its tag name, is usually critical. For blocks created within Atavist, though, it’s not, as Atavist will automatically create and manage a namespaced custom element tag name for your block, one you as block creator don’t need to know or worry about. If you do specify an `is` value, it will be added as a class to your block.
+
+# Styles (Sass)
     
