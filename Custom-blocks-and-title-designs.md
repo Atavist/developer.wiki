@@ -220,7 +220,7 @@ After inserting a block into a project in the Atavist editor, you can click its 
 
 If your block has a `title_text` property (a string of text) and a `text_color` property (a color value), your fields definition JSON might look like this: 
 
-```json
+```
 {
 	"title_text": {
 		"type": "text",
@@ -351,7 +351,7 @@ properties: {
 
 An image will typically have an associated file uploader within its editing sidebar. Defining that uploader field might look like this (notice the use, again, of the `primary_image` key): 
 
-```json
+```
 "primary_image": {
 	"label": "Image",
 	"type": "file",
@@ -478,7 +478,7 @@ Custom blocks support several input types. Below are usage examples.
 
 ### Text input 
 
-```json
+```
 {
 	"label": "Text label",
 	"type": "text",
@@ -489,7 +489,7 @@ Custom blocks support several input types. Below are usage examples.
 
 ### Text area
 
-```json
+```
 {
     "label": "Text area label",
     "type": "textarea",
@@ -500,7 +500,7 @@ Custom blocks support several input types. Below are usage examples.
 
 ### Select menu
 
-```json
+```
 {
     "type": "select",
     "label": "Dropdown menu label",
@@ -515,7 +515,7 @@ Custom blocks support several input types. Below are usage examples.
 ### Checkbox
 The value of the checkbox will be transmitted as 0 or 1. 
 
-```json
+```
 {
 	"label": "Checkbox Label",
 	"type": "checkbox"
@@ -525,7 +525,7 @@ The value of the checkbox will be transmitted as 0 or 1.
 
 ### Number input
 
-```json
+```
 {
 	"label": "Number label",
 	"type": "number",
@@ -537,7 +537,7 @@ The value of the checkbox will be transmitted as 0 or 1.
 
 ### Range/slider
 
-```json
+```
 {
 	"label": "Range/slider element",
 	"type": "range",
@@ -554,7 +554,7 @@ The value of the checkbox will be transmitted as 0 or 1.
 ### Color picker
 Returns a hex code string by default.
 
-```json
+```
 {
 	"label": "Color label",		
 	"type": "colorpicker",
@@ -564,7 +564,7 @@ Returns a hex code string by default.
 
 ### File uploader
 
-```json
+```
 {
 	"label": "Image label",
 	"type": "file",
@@ -576,7 +576,7 @@ Returns a hex code string by default.
 ### Multi-video
 Designed to be used with the `atavist-multi-video` subcomponent.
 
-```json
+```
 {
 	"label": "Multi video label",
 	"type": "video"
