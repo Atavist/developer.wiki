@@ -20,7 +20,7 @@ It’s a layout, appearing at the top of a project or section, whose primary fun
 
 Title designs are built in the same way blocks are, making use of nearly all the same fundamental concepts and components. To cut down on verbiage, this developer guide uses the term “blocks” exclusively, but “blocks and title designs” is almost always intended. Where meaningful distinctions exist, they will be identified. 
 
-See [Developing title designs](#) for information specific to custom title design creation. 
+See [[Developing title designs|Custom-blocks-and-title-designs#developing-title-designs]] for information specific to custom title design creation. 
 
 # Getting started
 
