@@ -1,5 +1,3 @@
-# Atavist Custom Themes
-
 Making your own Atavist theme is simple. It’s mostly a matter of defining a few variables, and maybe a mixin or two, in Sass. If you’d like your theme to use custom fonts, you can include them via a third-party service or as uploaded font files. 
 
 Why use a CSS preprocessor? For one thing, it enables expressive but DRY theming, allowing for a single aesthetic decision — say, a color selection — to be made once, in a variable, and propagated throughout a stylesheet where applicable. For another, it allows for themes to be abstracted from template markup, which will evolve over time.
