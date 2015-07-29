@@ -30,11 +30,11 @@ When you create a brand new block, you’ll see that we’ve included some sampl
 
 A custom block has these constituent parts: 
 
-* Markup (HTML) — defines what exists inside the block
-* Custom element registration (JavaScript) — defines handler functions for certain moments in the block’s lifecycle, what properties of the block are editable by users (and what functions to execute when they _are_ edited), and Atavist environment-specific properties (e.g., what alignment options the block supports) 
-* Styles (Sass) — defines a block’s styles
-* Editable field definition (JSON) — defines the form elements used to configure the block in the Atavist editor
-* Images and other assets — allows images, fonts, and other assets to be included within the block
+* **Markup (HTML)** — defines what exists inside the block
+* **Custom element registration (JavaScript)** — defines handler functions for certain moments in the block’s lifecycle, what properties of the block are editable by users (and what functions to execute when they _are_ edited), and Atavist environment-specific properties (e.g., what alignment options the block supports) 
+* **Styles (Sass)** — defines a block’s styles
+* **Editable field definition (JSON)** — defines the form elements used to configure the block in the Atavist editor
+* **Images and other assets** — allows images, fonts, and other assets to be included within the block
 
 Let’s take them one at a time. 
 
@@ -44,10 +44,10 @@ The HTML field is straightforward. It contains markup for any elements you’d l
 
 You can also include what we call _subcomponents_, convenience elements we’ve created to streamline the block development process. These include:
 
-* `atavist-image` — A basic image subcomponent, which can behave either as an `<img>` tag or as a div with a `background-image` property, and which loads images responsively
-* `atavist-caption` — A basic single paragraph subcomponent, which accepts a single paragraph of text and supports basic text editing capabilities (like bolded, italicized, and hyperlinked text). 
-* `atavist-text` — A multiple-paragraph subcomponent, for long blocks of richly editable text. 
-* `atavist-multibackground` — A subcomponent that allows for configurable background-appropriate fills, like images, looping videos, and solid colors. We use it extensively in our title designs.
+* **`atavist-image`** — A basic image subcomponent, which can behave either as an `<img>` tag or as a div with a `background-image` property, and which loads images responsively
+* **`atavist-caption`** — A basic single paragraph subcomponent, which accepts a single paragraph of text and supports basic text editing capabilities (like bolded, italicized, and hyperlinked text). 
+* **`atavist-text`** — A multiple-paragraph subcomponent, for long blocks of richly editable text. 
+* **`atavist-multibackground`** — A subcomponent that allows for configurable background-appropriate fills, like images, looping videos, and solid colors. We use it extensively in our title designs.
 
 For more information about subcomponents and how to use them, see [[Subcomponents|Custom-blocks-and-title-designs#subcomponents]].
 
@@ -131,9 +131,9 @@ From this properties object, one can infer the block’s API: the user can add p
 
 Individual properties require a `type`, and may also have a `value` and `observer`: 
 
-- type (required): The property’s data type. Accepted values are Boolean, Date, Number, String, Array or Object
-- value: The property’s default value. `value` can be a function that returns a value. In fact, to avoid issues of prototypal inheritance, if the value is meant to be an object or array unique to the block (as is the case with `points` in the above example), the `value` _should_ be a function that returns an object or array. 
-- observer: The name of the method, expressed as a string, to be called when the value of the property changes. 
+- **type** (required): The property’s data type. Accepted values are Boolean, Date, Number, String, Array or Object
+- **value**: The property’s default value. `value` can be a function that returns a value. In fact, to avoid issues of prototypal inheritance, if the value is meant to be an object or array unique to the block (as is the case with `points` in the above example), the `value` _should_ be a function that returns an object or array. 
+- **observer**: The name of the method, expressed as a string, to be called when the value of the property changes. 
 
 When a property changes and its observer method is called, the new and old value of the property are passed in as arguments: 
 
@@ -164,10 +164,10 @@ Polymer({
 });
 ```
 
-- alignments (type: Array) — Pass in an array containing a list of alignment options the block supports. Accepted values are `left`, `right`, `center`, and `full`. If this property is not defined on your block, all alignment options will be supported by default. Does not apply to title designs.
-- default_alignment (type: String) — Pass in a string naming the alignment option the block should default to when first inserted by a user into a project. Accepted values are `left`, `right`, `center`, and `full`. If this property is not defined on your block, `center` is used by default. Does not apply to title designs.
-- draggableInEditor (Type: Boolean) — If `true`, when users reposition your block in the Atavist editor by dragging it, the actual block node and its contents will be used as the dragged object. If `false`, a lightweight placeholder element will be used. Certain complex blocks (e.g., those that include iframes) perform poorly when dragged; in such cases, `false` should be used. If this property is not defined on your block, its default value is `true`. Does not apply to title designs.
-- is (Type: String) — If you’re familiar with Polymer, you know that specifying the `is` property, which gives a custom element’s its tag name, is usually critical. For blocks created within Atavist, though, it’s not, as Atavist will automatically create and manage a namespaced custom element tag name for your block, one you as block creator don’t need to know or worry about. If you do specify an `is` value, it will be added as a class to your block.
+- **alignments** (type: Array) — Pass in an array containing a list of alignment options the block supports. Accepted values are `left`, `right`, `center`, and `full`. If this property is not defined on your block, all alignment options will be supported by default. Does not apply to title designs.
+- **default_alignment** (type: String) — Pass in a string naming the alignment option the block should default to when first inserted by a user into a project. Accepted values are `left`, `right`, `center`, and `full`. If this property is not defined on your block, `center` is used by default. Does not apply to title designs.
+- **draggableInEditor** (Type: Boolean) — If `true`, when users reposition your block in the Atavist editor by dragging it, the actual block node and its contents will be used as the dragged object. If `false`, a lightweight placeholder element will be used. Certain complex blocks (e.g., those that include iframes) perform poorly when dragged; in such cases, `false` should be used. If this property is not defined on your block, its default value is `true`. Does not apply to title designs.
+- **is** (Type: String) — If you’re familiar with Polymer, you know that specifying the `is` property, which gives a custom element’s its tag name, is usually critical. For blocks created within Atavist, though, it’s not, as Atavist will automatically create and manage a namespaced custom element tag name for your block, one you as block creator don’t need to know or worry about. If you do specify an `is` value, it will be added as a class to your block.
 
 # Styles (Sass)
     
@@ -397,9 +397,9 @@ A basic image subcomponent, designed to work together with Atavist’s file uplo
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
-- data_key (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page`. See [[Binding to project and section data with `data_key`|Custom-blocks-and-title-designs#binding-to-project-and-section-data-with-data_key]].
-- use_as_background: A boolean-like string (“true” or “false”). If true, the image will used as the subcomponent’s `background-image` property. If false, an `img` tag will be loaded into the subcomponent. When true, the subcomponent will have no intrinsic dimensions. 
+- **key** (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
+- **data_key** (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page`. See [[Binding to project and section data with `data_key`|Custom-blocks-and-title-designs#binding-to-project-and-section-data-with-data_key]].
+- **use_as_background**: A boolean-like string (“true” or “false”). If true, the image will used as the subcomponent’s `background-image` property. If false, an `img` tag will be loaded into the subcomponent. When true, the subcomponent will have no intrinsic dimensions. 
 
 ### atavist-audio
 
@@ -407,7 +407,7 @@ An audio player subcomponent, designed to work together with Atavist’s file up
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
+- **key** (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
 
 ### atavist-video
 
@@ -415,11 +415,11 @@ An HTML 5 video player subcomponent, designed to work together with Atavist’s 
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
-- controls — Boolean. Determines whether player UI appears on the video element. 
-- autoplay — Boolean. Determines whether the video begins playing automatically when the video element is loading. 
-- loop — Boolean. Determines whether the video loops. 
-- muted — Boolean. Determines whether the video is muted. 
+- **key** (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
+- **controls** — Boolean. Determines whether player UI appears on the video element. 
+- **autoplay** — Boolean. Determines whether the video begins playing automatically when the video element is loading. 
+- **loop** — Boolean. Determines whether the video loops. 
+- **muted** — Boolean. Determines whether the video is muted. 
 
 ### atavist-multi-video
 
@@ -427,9 +427,9 @@ A video player subcomponent that accepts HTML 5 video as well as embedded Vimeo 
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
-- controls — Boolean. Determines whether player UI appears on the video element. 
-- autoplay — Boolean. Determines whether the video begins playing automatically when the video element is loading. 
+- **key** (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
+- **controls** — Boolean. Determines whether player UI appears on the video element. 
+- **autoplay** — Boolean. Determines whether the video begins playing automatically when the video element is loading. 
 
 ### atavist-multi-background
 
@@ -437,8 +437,8 @@ A subcomponent that allows for configurable background-appropriate fills, like i
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
-- data_key (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page``. See [[Binding to project and section data with `data_key`|Custom-blocks-and-title-designs#binding-to-project-and-section-data-with-data_key]].
+- **key** (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
+- **data_key** (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page``. See [[Binding to project and section data with `data_key`|Custom-blocks-and-title-designs#binding-to-project-and-section-data-with-data_key]].
 
 ### atavist-caption
 
@@ -446,10 +446,10 @@ A basic text subcomponent, which accepts a single paragraph of text and supports
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
-- max_characters — A number, defining how many characters a user can type or paste into the subcomponent. 
-- data-editables — A comma-delimited list of toolbar-editable options. The default set is `"bold", "italic", "link"`
-- data-disable-toolbar="true" — When set, disables use of the formatting toolbar
+- **key** (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
+- **max_characters** — A number, defining how many characters a user can type or paste into the subcomponent. 
+- **data-editables** — A comma-delimited list of toolbar-editable options. The default set is `"bold", "italic", "link"`
+- **data-disable-toolbar="true"** — When set, disables use of the formatting toolbar
 
 ### atavist-text
 
@@ -457,9 +457,9 @@ A text subcomponent, which accepts multiple paragraphs of richly editable text.
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
-- data-editables — A comma-delimited list of toolbar-editable options. The default set is: `"bold", "italic", "link", "h2", "h3", "ol", "ul", "center"`. 
-- data-disable-toolbar="true" — When set, disables use of the formatting toolbar
+- **key** (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
+- **data-editables** — A comma-delimited list of toolbar-editable options. The default set is: `"bold", "italic", "link", "h2", "h3", "ol", "ul", "center"`. 
+- **data-disable-toolbar="true"** — When set, disables use of the formatting toolbar
 
 ### atavist-story-data (within title designs only)
 
@@ -467,8 +467,8 @@ A special subcomponent, meant only for title designs, which binds its text conte
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
-- data_key (required) — A string specifying which piece of project or section data the element binds to. Possible values are `title`, `subtitle`, `description`, and `byline`. See [[Binding to project and section data with `data_key`|Custom-blocks-and-title-designs#binding-to-project-and-section-data-with-data_key]].
+- **key** (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
+- **data_key** (required) — A string specifying which piece of project or section data the element binds to. Possible values are `title`, `subtitle`, `description`, and `byline`. See [[Binding to project and section data with `data_key`|Custom-blocks-and-title-designs#binding-to-project-and-section-data-with-data_key]].
 
 
 # Field types
@@ -603,10 +603,10 @@ The `onceInView` method, called on the block itself, takes one parameter: either
 
 The `offset` value sets a tripwire, effectively, determining where the top of the block is in relationship to the top of the scrolling context when the callback is fired. A value of 0 means the top of the block hits the top of the scrolling context. The `offset` property can accept a few types of values: 
 
-- Numbers — Positive numbers move the threshold _down_ from the top of the viewport. E.g., a value of 200 would set the threshold at 200 pixels below the top of the scrolling context. 
-- Percentage strings — A value of `'50%'` would set the threshold halfway down the scrolling context. 
-- ‘bottom-in-view’ — A special keyword, which triggers the callback function when the bottom of the block touches the bottom of the viewport. 
-- Function — A function that sets the offset value. It must return a number. 
+- **Numbers** — Positive numbers move the threshold _down_ from the top of the viewport. E.g., a value of 200 would set the threshold at 200 pixels below the top of the scrolling context. 
+- **Percentage strings** — A value of `'50%'` would set the threshold halfway down the scrolling context. 
+- **'bottom-in-view'** — A special keyword, which triggers the callback function when the bottom of the block touches the bottom of the viewport. 
+- **Function** — A function that sets the offset value. It must return a number. 
 
 If a function is passed into the `onceInView` method, a default `offset` value is used, which corresponds to the height of the scrolling context minus half the height of the block. In other words, by default, the callback fires when half the block’s height has been scrolled into view. 
 
