@@ -274,3 +274,169 @@ To use a helper class, apply it within your title design’s markup. Making an `
 	</h1>
 
 For a full list of available helper classes, see [Title design helper classes reference]().
+
+# Subcomponents
+
+Subcomponents are Atavist-created Polymer elements designed to make working with media types and story data easier. To use a subcomponent, include it in your block’s markup, like this: 
+
+	<atavist-image key='primary_image' use_as_background='true'></atavist-image>
+
+Or like this: 
+
+	<p is='atavist-caption' key='the_caption'></p>
+
+Some subcomponents, like `atavist-image` above, are custom elements with their own tag names. Others, like `atavist-caption` above, are custom elements that extend existing elements, like the humble `<p>`. Custom elements that extend existing elements are declared in markup using the `is=` syntax. 
+
+Each type has a set of public properties, which serve as an API. These properties can be defined in your block’s markup as attributes, as above, or they can be defined on the fly using JavaScript. 
+
+## Key attributes and `notify: true`
+
+Most of these elements require a `key` attribute be set. This key, used as an identifier by the block, ensures that data related to the subcomponent persists properly. When a key is required, it must match the name of a property of the block. 
+
+Furthermore, if the subcomponent supports editing, from within the Atavist editor, _on the element itself_, the corresponding property must define a special property of its own: `notify: true`. This applies, for example, to `atavist-caption`, whose text can be edited live by users from within the editor, and `atavist-image`, onto which a user can drag and drop an image file to be uploaded. This property ensures the Atavist editor environment is notified when a block’s data changes. 
+
+Take the example of a caption, which might be defined from within a block’s markup like this: 
+
+	<p is='atavist-caption' key='the_caption'></p>
+
+Within the block’s [custom element registration](#), that caption must have a corresponding property, including a `notify: true` key-value pair, like this: 
+
+	properties: {
+		the_caption: {
+			type: String,
+			notify: true
+		}
+	}
+
+Employing an `atavist-image` element is similar. The markup might look like this:
+
+	<atavist-image key='primary_image' use_as_background='true'></atavist-image>
+
+And a corresponding property, defined within the block’s custom element registration, might look like this: 
+
+	properties: {
+		primary_image: {
+			type: Object,
+			notify: true
+		}
+	}
+
+An image will typically have an associated file uploader within its editing sidebar. Defining that uploader field might look like this (notice the use, again, of the `primary_image` key): 
+
+	"primary_image": {
+		"label": "Image",
+		"type": "file",
+		"file_type": "image",
+		"focalpoint": "true"
+	} 
+
+## Binding to project and section data with `data_key`
+
+A subset of subcomponents — `atavist-story-data`, `atavist-image`, and `atavist-multi-background` — can be bound to project- or section-level data. The special `atavist-story-data` subcomponent can be bound to the following data: 
+
+- `title`
+- `subtitle`
+- `description`
+- `byline`
+
+For these text-based pieces of data, the binding works two ways. If a user sets a project or section title and then opens the title design editor, any title designs with elements that bind to `title` will display the user-defined title. If the user then edits the title from within the title design editor, the binding works the other way, redefining the title saved at the project or section level. 
+
+Binding an `h1` element to a project’s title might look like this in markup: 
+
+	<h1>
+		<atavist-story-data key="the_title" data_key="title"></atavist-story-data>
+	</h1>
+
+Note that both `data_key` and `key` are used. Even with `data_key` present, the `key` attribute is still necessary to facilitate the title design’s storing of data. 
+
+The `atavist-image` and `atavist-multi-background` elements support binding to `title_page`, a special key that represents the primary image associated with a project or section. For both projects and sections, the key is used within the Atavist editor to persist an image across title designs as you browse them. For projects, the image is used to represent the story on the My Projects page and on the public-facing Collection page. 
+
+Binding an `atavist-image` element to the `title_page` key might look like this in markup: 
+
+	<atavist-image use_as_background="true" key="background_image" data_key="title_page"></atavist-image>
+
+## Subcomponent reference
+
+### atavist-image
+
+A basic image subcomponent, designed to work together with Atavist’s file uploader form element. Images are loaded to the element responsively, based on the width of the viewport. 
+
+Properties: 
+
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- data_key (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page``. See [Binding to project and section data with `data_key`](#).
+- use_as_background: A boolean-like string (“true” or “false”). If true, the image will used as the subcomponent’s `background-image` property. If false, an `img` tag will be loaded into the subcomponent. When true, the subcomponent will have no intrinsic dimensions. 
+
+### atavist-audio
+
+An audio player subcomponent, designed to work together with Atavist’s file uploader form element. 
+
+Properties: 
+
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+
+### atavist-video
+
+An HTML 5 video player subcomponent, designed to work together with Atavist’s file uploader form element. 
+
+Properties: 
+
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- controls — Boolean. Determines whether player UI appears on the video element. 
+- autoplay — Boolean. Determines whether the video begins playing automatically when the video element is loading. 
+- loop — Boolean. Determines whether the video loops. 
+- muted — Boolean. Determines whether the video is muted. 
+
+### atavist-multi-video
+
+A video player subcomponent that accepts HTML 5 video as well as embedded Vimeo and YouTube video, designed to work together with Atavist’s multi video form element. 
+
+Properties: 
+
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- controls — Boolean. Determines whether player UI appears on the video element. 
+- autoplay — Boolean. Determines whether the video begins playing automatically when the video element is loading. 
+
+### atavist-multi-background
+
+A subcomponent that allows for configurable background-appropriate fills, like images, looping videos, and solid colors. It’s useful in title designs.
+
+Properties: 
+
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- data_key (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page``. See [Binding to project and section data with `data_key`](#).
+
+### atavist-caption
+
+A basic text subcomponent, which accepts a single paragraph of text and supports basic text editing capabilities (like bolded, italicized, and hyperlinked text). 
+
+Properties: 
+
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- max_characters — A number, defining how many characters a user can type or paste into the subcomponent. 
+- data-editables — A comma-delimited list of toolbar-editable options. The default set is `"bold", "italic", "link"`
+- data-disable-toolbar="true" — When set, disables use of the formatting toolbar
+
+### atavist-text
+
+A text subcomponent, which accepts multiple paragraphs of richly editable text. 
+
+Properties: 
+
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- data-editables — A comma-delimited list of toolbar-editable options. The default set is: `"bold", "italic", "link", "h2", "h3", "ol", "ul", "center"`. 
+- data-disable-toolbar="true" — When set, disables use of the formatting toolbar
+
+### atavist-story-data (within title designs only)
+
+A special subcomponent, meant only for title designs, which binds its text contents to project- or section-level data. 
+
+Properties: 
+
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- data_key (required) — A string specifying which piece of project or section data the element binds to. Possible values are `title`, `subtitle`, `description`, and `byline`. See [Binding to project and section data with `data_key`](#).
+
+
+# Field types
+
+
