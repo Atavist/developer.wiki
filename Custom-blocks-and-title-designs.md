@@ -439,4 +439,267 @@ Properties:
 
 # Field types
 
+Custom blocks support several input types. Below are usage examples.
 
+
+### Text input 
+
+	{
+		"label": "Text label",
+		"type": "text",
+		"placeholder": "Write something…" // optional
+	}
+
+
+### Text area
+
+	{
+	    "label": "Text area label",
+	    "type": "textarea",
+	    "placeholder": "Write something longer…" // optional
+	}
+
+
+### Select menu
+
+	{
+	    "type": "select",
+	    "label": "Dropdown menu label",
+	    "data": { 
+	      "key_data_value1": "Key Label 1",  
+	      "key_data_value2": "Key Label 2"
+	    },
+	    "default": "key_data_value2"
+	}
+
+
+### Checkbox
+The value of the checkbox will be transmitted as 0 or 1. 
+
+	{
+		"label": "Checkbox Label",
+		"type": "checkbox"
+	}
+
+
+### Number input
+
+	{
+		"label": "Number label",
+		"type": "number",
+		"min": 0, // minimum number. (default: 0)
+		"max": 6, // maximum number. (default: 6)
+		"step": "any" // optional numeric step. (default: "any")
+	}
+
+
+### Range/slider
+
+	{
+	  "label": "Range/slider element",
+	  "type": "range",
+	  "min": "1", // minimum value for range. (default: 0)
+	  "max": "4", // maximum value for range. (default: 100)
+	  "step": 1, // step interval, e.g. how many draggable positions exist on the slider. (default: 1)
+	  "use_ticks": true, // optional: whether or not to show ticks on the slider. (default: true)
+	  "tick_min_label": "Small",  // optional: tick_min_label & tick_max_label, which together trigger unitless labels at the left and right positions
+	  "tick_max_label": "Large",
+	  "tick_interval": "2", // optional: when current step modulo this number is zero, creates a tick. (default: tick_interval is automatically generated.)
+	}
+
+
+### Color picker
+Returns a hex code string by default.
+
+	{
+		"label": "Color label",		
+		"type": "colorpicker",
+		"use_rgba": false // whether to display an opacity slider and return RGBA values (default: false)
+	}
+
+
+### File uploader
+
+	{
+		"label": "Image label",
+		"type": "file",
+		"file_type" : "image", // can be "image", "document", "audio", "video". default is "image"
+		"focalpoint" : true // optional: for image uploaders, whether or not to include a focal point picker UI
+	}
+
+
+### Multi-video
+Designed to be used with the `atavist-multi-video` subcomponent.
+
+	{
+      "label": "Multi video label",
+      "type": "video"
+    }
+
+# Atavist APIs
+
+## Library API
+
+Fetch an array of projects from your organization based on search terms or tags. You can specify a pagination limit (how many results to return) and a pagination offset (how many initial results to skip). 
+
+To explore the Library API and to test real library queries, click the “Library API Reference” button, located under the JavaScript field. A helper will appear that allows you to formulate queries and that displays usage examples. 
+
+## In View API
+
+With the In View API, your block can know whether it’s been scrolled into view on a reader’s screen. This allows for the triggering of initial animations (an image that fades in when it first appears) and the management of active vs. inactive states (a video that plays only when on screen). The API is a layer on top of [Waypoints library](http://imakewebthings.com/waypoints/), and uses similar syntax. 
+
+The In View API has two methods: `onceInView` and `whenInView`. 
+
+### onceInView
+
+The `onceInView` method, called on the block itself, takes one parameter: either a callback function, to be executed once the block is scrolled into view, or an options object, consisting of a `handler` (the callback function) and an `offset` value. 
+
+The `offset` value sets a tripwire, effectively, determining where the top of the block is in relationship to the top of the scrolling context when the callback is fired. A value of 0 means the top of the block hits the top of the scrolling context. The `offset` property can accept a few types of values: 
+
+- Numbers — Positive numbers move the threshold _down_ from the top of the viewport. E.g., a value of 200 would set the threshold at 200 pixels below the top of the scrolling context. 
+- Percentage strings — A value of `’50%’` would set the threshold halfway down the scrolling context. 
+- ‘bottom-in-view’ — A special keyword, which triggers the callback function when the bottom of the block touches the bottom of the viewport. 
+- Function — A function that sets the offset value. It must return a number. 
+
+If a function is passed into the `onceInView` method, a default `offset` value is used, which corresponds to the height of the scrolling context minus half the height of the block. In other words, by default, the callback fires when half the block’s height has been scrolled into view. 
+
+Using the `onceInView` method by passing in a function might look like this: 
+
+	this.onceInView(function() {
+		this.style.opacity = 1;
+	});
+
+Using it with an object might look like this: 
+
+	this.onceInView({
+		handler: function() {
+			this.style.opacity = 1;
+		},
+		offset: '50%'
+	});
+
+### whenInView
+
+Unlike `onceInView`, the `whenInView` method is designed to fire callback functions whenever a block is scrolled into or out of view. It’s useful for blocks that need to do something whenever they appear onscreen, or for blocks that have distinct on- and off-screen states. 
+
+The method takes two parameters: 
+
+- A callbacks object, containing a set of callbacks corresponding or some or all of the `enter`, `entered`, `exit`, and `exited` keywords
+- An optional offset array, containing objects that define when the `enter`, `entered`, `exit`, and `exited` callbacks should be executed. 
+
+The method laid bare — with the callbacks stubbed out and the default offset array in place — looks like this: 
+
+	this.whenInView({
+		enter: function() {
+			// Executed when the block is _just about_ to be scrolled into view
+		},
+		entered: function() {
+			// The entirety of the block’s height has been scrolled into view
+		},
+		exit: function() {
+			// The block is just starting to be scrolled out of view
+		},
+		exited: function() {
+			// The entirety of the block’s height has been scrolled out of view
+		}
+	}, [{
+			down: 'enter',
+			up: 'exited',
+			offset: '100%'
+		}, {
+			down: 'entered',
+			up: 'exit',
+			offset: 'bottom-in-view'
+		}, {
+			down: 'exit',
+			up: 'entered',
+			offset: 0
+		}, {
+			down: 'exited',
+			up: 'enter',
+			offset: function() {
+				return -this.adapter.outerHeight();
+			}
+	}]);
+
+When calling `whenInView`, you can specify only those callbacks that you need. To execute a function whenever a block appears in view, you can do something like this: 
+
+	this.whenInView({
+		enter: function() {
+			console.log('I\'m in view!');
+		}
+	});
+
+If you wanted to execute a function with a custom offset — say, whenever the first 10 pixels of a block appear in view — you could do something like this: 
+
+	this.whenInView({
+		enter: function() {
+			console.log('I\'m in view!');
+		}
+	}, [{
+			down: 'enter',
+			offset: function() {
+				return this.context.innerHeight() - 10;
+			}
+		},{
+			up: 'enter',
+			offset: function() {
+				return -this.adapter.outerHeight() + 10;
+			}
+	}]);
+
+A few things to keep in mind when defining a custom offset array: 
+
+- Each object will have a single `offset` value, as well as values for `up` or `down` (or both). 
+- `up` and `down` refer to the direction the _user_ is scrolling when a block encounters a callback-triggering threshold. It takes a second to wrap one’s head around the fact that, if you’re seeking to execute a callback when the block is moving upward across the viewport, the user is in fact scrolling `down`. 
+- Within a function that defines an `offset` value, you can access the heights of the scroll context and the block with special `innerHeight` and `outerHeight` methods. The methods can be called on `this.context` (which represents the scroll context) and `this.adapter` (which represents the block). 
+
+# Title design helper classes reference
+
+### .atavist-cover-background-color
+Sets the `background-color` property to match the default background color of the user’s chosen theme. 
+
+
+### .atavist-cover-text-color
+Sets the `color` property to match the default body text color of the user’s chosen theme. 
+
+
+### .atavist-cover-font-sans-serif
+Sets the `font-family` property to match the primary font family — often a sans-serif font, but not always — of the user’s chosen theme. 
+
+
+### .atavist-cover-font-serif
+Sets the `font-family` property to match the secondary font family — often a serif font, but not always — of the user’s chosen theme. 
+
+### .atavist-cover-paragraph-font-size
+Sets the `font-size` property to match the default paragraph size, in `em`s, of the user’s chosen theme.
+
+### .atavist-cover-h1
+Sets the `font-size` property to a value appropriate for an h1 element, defined in `em`s, and calculated using the default paragraph size of the user’s chosen theme. The value used is slightly larger for project title designs than for section title designs. 
+
+### .atavist-cover-h2
+Sets the `font-size` property to a value appropriate for an h2 element, defined in `em`s, and calculated using the default paragraph size of the user’s chosen theme. The value used is slightly larger for project title designs than for section title designs. 
+
+### .atavist-cover-byline
+Sets the `font-size` property to a value appropriate for an h2 element, defined in `em`s, and calculated using the default paragraph size of the user’s chosen theme. 
+
+### .atavist-cover-column-width-and-alignment
+Sets `width`, `max-width`, `margin-left`, and `margin-right` properties so that an element shares its size and alignment with the text column of a user’s chosen theme. 
+
+### .atavist-cover-left-gutter-left
+Sets the `left` value to match the width of the left gutter of the user’s chosen theme. 
+
+### .atavist-cover-left-gutter-padding-left
+Sets the `padding-left` value to match the width of the left gutter of the user’s chosen theme. 
+
+### .atavist-cover-left-gutter-margin-left
+Sets the `margin-left` value to match the width of the left gutter of the user’s chosen theme. 
+
+### .atavist-cover-right-gutter-right
+Sets the `right` value to match the width of the right gutter of the user’s chosen theme. 
+
+### .atavist-cover-right-gutter-padding-right
+Sets the `padding-right` value to match the width of the right gutter of the user’s chosen theme. 
+
+### .atavist-cover-right-gutter-margin-right
+Sets the `margin-right` value to match the width of the right gutter of the user’s chosen theme. 
