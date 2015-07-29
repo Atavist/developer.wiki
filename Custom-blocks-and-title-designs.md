@@ -169,7 +169,7 @@ Polymer({
 - **draggableInEditor** (Type: Boolean) — If `true`, when users reposition your block in the Atavist editor by dragging it, the actual block node and its contents will be used as the dragged object. If `false`, a lightweight placeholder element will be used. Certain complex blocks (e.g., those that include iframes) perform poorly when dragged; in such cases, `false` should be used. If this property is not defined on your block, its default value is `true`. Does not apply to title designs.
 - **is** (Type: String) — If you’re familiar with Polymer, you know that specifying the `is` property, which gives a custom element’s its tag name, is usually critical. For blocks created within Atavist, though, it’s not, as Atavist will automatically create and manage a namespaced custom element tag name for your block, one you as block creator don’t need to know or worry about. If you do specify an `is` value, it will be added as a class to your block.
 
-# Styles (Sass)
+# Styles — Sass 
     
 The Sass field determines your block’s styles. Style rules defined in this field are namespaced. If your block includes a paragraph element, for example, you can safely define a style rule like so, without fear of contaminating the Atavist editor or published project environments in which the block will exist: 
 
@@ -214,7 +214,7 @@ A few things to keep in mind when writing styles in the Sass field:
 
 - The Sass field accepts all valid Sass, but because the contents of the Sass field, when compiled, are nested within another rule (one that uses a selector specific to the block type), `mixin` definitions and control directives (like `@if` and `@else`) aren’t allowed. Sass variables can safely be defined and used, though. 
 
-# Editable field definition (JSON)
+# Editable field definition — JSON
 
 After inserting a block into a project in the Atavist editor, you can click its “Edit” button to reveal an editing sidebar. Here you’ll find fields you can manipulate to change the block. If it’s an image block, you’ll see an image uploader. If it’s a Giphy block, you’ll see a field where you can type in a search term. The fields you see are defined by the block via JSON. Each field corresponds one-to-one with a public property, defined in the block’s `properties` object (see Declared Properties in Custom element registration, above). When a user changes the value of a field — e.g., by uploading an image or by entering a new search term — the corresponding property on the block changes. (If an observer method is associated with the property, that method is called. This chain of events accounts for a user’s impression that edits made in the left sidebar are reflected instantly in the block.)
 
