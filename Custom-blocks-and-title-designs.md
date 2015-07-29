@@ -49,14 +49,14 @@ You can also include what we call _subcomponents_, convenience elements we’ve 
 * `atavist-text` — A multiple-paragraph subcomponent, for long blocks of richly editable text. 
 * `atavist-multibackground` — A subcomponent that allows for configurable background-appropriate fills, like images, looping videos, and solid colors. We use it extensively in our title designs.
 
-For more information about subcomponents and how to use them, see [Subcomponents](#).
+For more information about subcomponents and how to use them, see [[Subcomponents|Custom-blocks-and-title-designs#subcomponents]].
 
 * You’ll likely be adding classes to the elements you define in your markup. We don’t prefix or otherwise sanitize these class names; they make it through cleanly. If, when testing your block, you find it’s not looking right, double-check the class names, and make sure your block isn’t accidentally inheriting styles defined in the Atavist editor or Atavist project template. In general, it’s a good idea to avoid generic class names.
 * It might be desirable to add classes or other attributes to the top-level block element. You can’t do this in the HTML field. You can do it in JavaScript, though, like this: 
     
     `this.setAttribute('my-attribute', value);`
     
-    See [Custom element registration](#) for more information. 
+    See [[Custom element registration|Custom-blocks-and-title-designs#custom-element-registration--javascript]] for more information. 
 
 # Custom element registration — JavaScript
 
@@ -321,7 +321,7 @@ Take the example of a caption, which might be defined from within a block’s ma
 <p is='atavist-caption' key='the_caption'></p>
 ```
 
-Within the block’s [custom element registration](#), that caption must have a corresponding property, including a `notify: true` key-value pair, like this: 
+Within the block’s [[custom element registration|Custom-blocks-and-title-designs#custom-element-registration--javascript]], that caption must have a corresponding property, including a `notify: true` key-value pair, like this: 
 
 ```javascript
 properties: {
@@ -397,7 +397,7 @@ A basic image subcomponent, designed to work together with Atavist’s file uplo
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
 - data_key (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page`. See [Binding to project and section data with `data_key`](#).
 - use_as_background: A boolean-like string (“true” or “false”). If true, the image will used as the subcomponent’s `background-image` property. If false, an `img` tag will be loaded into the subcomponent. When true, the subcomponent will have no intrinsic dimensions. 
 
@@ -407,7 +407,7 @@ An audio player subcomponent, designed to work together with Atavist’s file up
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
 
 ### atavist-video
 
@@ -415,7 +415,7 @@ An HTML 5 video player subcomponent, designed to work together with Atavist’s 
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
 - controls — Boolean. Determines whether player UI appears on the video element. 
 - autoplay — Boolean. Determines whether the video begins playing automatically when the video element is loading. 
 - loop — Boolean. Determines whether the video loops. 
@@ -427,7 +427,7 @@ A video player subcomponent that accepts HTML 5 video as well as embedded Vimeo 
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
 - controls — Boolean. Determines whether player UI appears on the video element. 
 - autoplay — Boolean. Determines whether the video begins playing automatically when the video element is loading. 
 
@@ -437,7 +437,7 @@ A subcomponent that allows for configurable background-appropriate fills, like i
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
 - data_key (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page``. See [Binding to project and section data with `data_key`](#).
 
 ### atavist-caption
@@ -446,7 +446,7 @@ A basic text subcomponent, which accepts a single paragraph of text and supports
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
 - max_characters — A number, defining how many characters a user can type or paste into the subcomponent. 
 - data-editables — A comma-delimited list of toolbar-editable options. The default set is `"bold", "italic", "link"`
 - data-disable-toolbar="true" — When set, disables use of the formatting toolbar
@@ -457,7 +457,7 @@ A text subcomponent, which accepts multiple paragraphs of richly editable text.
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
 - data-editables — A comma-delimited list of toolbar-editable options. The default set is: `"bold", "italic", "link", "h2", "h3", "ol", "ul", "center"`. 
 - data-disable-toolbar="true" — When set, disables use of the formatting toolbar
 
@@ -467,7 +467,7 @@ A special subcomponent, meant only for title designs, which binds its text conte
 
 Properties: 
 
-- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [Key attributes and `notify: true`](#).
+- key (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
 - data_key (required) — A string specifying which piece of project or section data the element binds to. Possible values are `title`, `subtitle`, `description`, and `byline`. See [Binding to project and section data with `data_key`](#).
 
 
