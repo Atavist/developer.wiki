@@ -2,7 +2,7 @@
 
 Making your own Atavist theme is simple. It’s mostly a matter of defining a few variables, and maybe a mixin or two, in Sass. If you’d like your theme to use custom fonts, you can include them via a third-party service or as uploaded font files. 
 
-Why use a CSS preprocessor? For one thing, it enables expressive but DRY theming, allowing for a single aesthetic decision — say, a color selection — to be made once, in a variable, and propagated throughout a stylesheet where applicable. For another, it allows for themes to be abstracted from template markup, which will evolve over time.
+Why use a CSS preprocessor? For one thing, it enables expressive but DRY theming, allowing for a single aesthetic decision — say, a color selection — to be made once, in a variable, and propagated throughout a stylesheet where applicable. For another, it allows for themes to be abstracted from template markup, which will evolve over time.
 
 Why use Sass? We like it.
 
@@ -24,7 +24,7 @@ For the most part, a theme will consist of Sass variable definitions, like this:
 $primaryBackgroundColor: white;
 ``` 
 
-Variables exist for both high- and low-level theming decisions. If your theme specifes, for example, only a `$primaryBackgroundColor` and `$primaryTextColor`, other color values — the color of icons, the color of navigational elements, the color of hyperlink underlines — will be inferred. If you’d like to dig deeper, you can do so by defining more specific variables, like `$linkUnderlineColor-h2` (the color of link underlines within h2 elements). 
+Variables exist for both high- and low-level theming decisions. If your theme specifies, for example, only a `$primaryBackgroundColor` and `$primaryTextColor`, other color values — the color of icons, the color of navigational elements, the color of hyperlink underlines — will be inferred. If you’d like to dig deeper, you can do so by defining more specific variables, like `$linkUnderlineColor-h2` (the color of link underlines within h2 elements). 
 
 To see what variables exist, browse our theme variable and mixin [reference doc](http://atavist.github.io/atavist-themes/). 
 
@@ -51,7 +51,7 @@ For a few types of elements, styles can be defined as mixins, or groups of style
 		}
 	}
 
-If you, as a theme creator, would like to change nothing but the Sidebar block’s font size there’s a variable for that you can define: `$sidebarBlockFontSize`. If, on the other hand, you’d like to redefine styles for the Sidebar block holistically, you can redefine the mixin entirely. To do that, add a mixin to your theme Sass. To name a theme-specific mixin, add `-theme` to the mixin’s name, like this: 
+If you, as a theme creator, would like to change nothing but the Sidebar block’s font size, there’s a variable for that you can define: `$sidebarBlockFontSize`. If, on the other hand, you’d like to redefine styles for the Sidebar block holistically, you can redefine the mixin entirely. To do that, add a mixin to your theme Sass. To name a theme-specific mixin, add `-theme` to the mixin’s name, like this: 
 
 	@mixin atavist-sidebar-theme {
 		font-size: 1em;
@@ -80,4 +80,4 @@ You can add fonts from third-party services to your theme. Select a font provide
 
 ### Uploaded fonts
 
-If you have webfont files on hand, you can upload the assets and use the fonts in your theme. Upload the webfont files individually (must be WOFF, TTF, SVG, or EOT files), and give them a font family name, like `Avenir` or `"Helvetica Neue"`. Use the same name for all font files associatejd with a given font family. Then, in your custom theme Sass, use the font family names just as you would normally in CSS, e.g. `$primaryFontFamily: "My Custom Font", Helvetica, sans-serif;`.
+If you have webfont files on hand, you can upload the assets and use the fonts in your theme. Upload the webfont files individually (must be WOFF, TTF, SVG, or EOT files), and give them a font family name, like `Avenir` or `"Helvetica Neue"`. Use the same name for all font files associated with a given font family. Then, in your custom theme Sass, use the font family names just as you would normally in CSS, e.g. `$primaryFontFamily: "My Custom Font", Helvetica, sans-serif;`.
