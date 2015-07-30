@@ -24,7 +24,7 @@ $primaryBackgroundColor: white;
 
 Variables exist for both high- and low-level theming decisions. If your theme specifies, for example, only a `$primaryBackgroundColor` and `$primaryTextColor`, other color values — the color of icons, the color of navigational elements, the color of hyperlink underlines — will be inferred. If you’d like to dig deeper, you can do so by defining more specific variables, like `$linkUnderlineColor-h2` (the color of link underlines within h2 elements). 
 
-To see what variables exist, browse our theme variable and mixin [reference doc](http://atavist.github.io/atavist-themes/). 
+To see what variables exist, browse our theme variable and mixin [reference doc](http://atavist.github.io/developer/). 
 
 
 ### Theme mixins
@@ -57,7 +57,7 @@ If you, as a theme creator, would like to change nothing but the Sidebar block�
 		color: #333;
 	}
 
-To see what mixins exist, browse our theme variable and mixin [reference doc](http://atavist.github.io/atavist-themes/). 
+To see what mixins exist, browse our theme variable and mixin [reference doc](http://atavist.github.io/developer/). 
 
 
 ### Adding CSS overrides. 
