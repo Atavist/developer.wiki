@@ -448,7 +448,7 @@ Properties:
 
 - **key** (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
 - **max_characters** — A number, defining how many characters a user can type or paste into the subcomponent. 
-- **data-editables** — A comma-delimited list of toolbar-editable options. The default set is `"bold", "italic", "link"`
+- **data-editables** — A comma-delimited list, with no spaces, of toolbar-editable options. The default set is `bold,italic,link`. (
 - **data-disable-toolbar="true"** — When set, disables use of the formatting toolbar
 
 ### atavist-text
@@ -458,7 +458,7 @@ A text subcomponent, which accepts multiple paragraphs of richly editable text.
 Properties: 
 
 - **key** (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
-- **data-editables** — A comma-delimited list of toolbar-editable options. The default set is: `"bold", "italic", "link", "h2", "h3", "ol", "ul", "center"`. 
+- **data-editables** — A comma-delimited list, with no spaces, of toolbar-editable options. The default set is: `bold,italic,link,h2,h3,ol,ul,center`. 
 - **data-disable-toolbar="true"** — When set, disables use of the formatting toolbar
 
 ### atavist-story-data (within title designs only)
