@@ -205,7 +205,7 @@ A few things to keep in mind when writing styles in the Sass field:
 		    border: 1px solid #333333;
 	    }
 
-- The `&` character can also stand in for the block element with complex selectors. For example, to define a block style specific to the Atavist editor environment, you can use the `.page-compose` class (which appears on the body element within the Atavist editor) and the `&` character, like this: 
+- The `&` character can also stand in for the block element within complex selectors. For example, to define a block style specific to the Atavist editor environment, you can use the `.page-compose` class (which appears on the body element within the Atavist editor) and the `&` character, like this: 
 
     	.page-compose & {
 		    background-color: #ffffff;
