@@ -2,8 +2,8 @@ Since launching the _Embed Block_, we often get questions about which services a
 
 Generally speaking there are two kinds of embeds out there: iframes and script tags. 
 
-## iframe Embeds
-iframes are essentially self-contained web pages in a rectangle within the page. Because they're self-contained, there's little risk that something within the iframe could adversely affect the page as a whole, so the embed block accepts these as-is, no questions asked. If the service's embed code begins with `<iframe` and ends with `</iframe>`, its good to go. Timeline.js is one example. A Timeline.js embed looks like this:
+## Iframe Embeds
+Iframes are essentially self-contained web pages in a rectangle within the page. Because they're self-contained, there's little risk that something within the iframe could adversely affect the page as a whole, so the embed block accepts these as-is, no questions asked. If the service's embed code begins with `<iframe` and ends with `</iframe>`, its good to go. Timeline.js is one example. A Timeline.js embed looks like this:
 
 ```
 <iframe src='https://cdn.knightlab.com/libs/timeline/latest/embed/index.html?source=0Agl_Dv6iEbDadHdKcHlHcTB5bzhvbF9iTWwyMmJHdkE&font=Bevan-PotanoSans&maptype=toner&lang=en&height=650' width='100%' height='650' frameborder='0'></iframe>
