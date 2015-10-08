@@ -400,6 +400,7 @@ Properties:
 - **key** (required) — A string, which must be unique among keys used elsewhere in the block, used as an identifier by the file uploader and block logic. It must match exactly the name of a property of the block. See [[Key attributes and `notify: true`|Custom-blocks-and-title-designs#key-attributes-and-notify-true]].
 - **data_key** (within title designs only)— A string specifying a piece of project or section data the element binds to. The only possible value on this element is `title_page`. See [[Binding to project and section data with `data_key`|Custom-blocks-and-title-designs#binding-to-project-and-section-data-with-data_key]].
 - **use_as_background**: A boolean-like string (“true” or “false”). If true, the image will used as the subcomponent’s `background-image` property. If false, an `img` tag will be loaded into the subcomponent. When true, the subcomponent will have no intrinsic dimensions. 
+- **sizes**: A string indicating the value of the responsive images `sizes` attribute. By default, the value is `100vw`. (For more information on responsive images, including the `srcset` and `sizes` syntax employed by `atavist-image`, see this [overview](https://ericportis.com/posts/2014/srcset-sizes/).)
 
 ### atavist-audio
 
