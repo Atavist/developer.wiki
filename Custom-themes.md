@@ -79,3 +79,37 @@ You can add fonts from third-party services to your theme. Select a font provide
 ### Uploaded fonts
 
 If you have webfont files on hand, you can upload the assets and use the fonts in your theme. Upload the webfont files individually (must be WOFF, TTF, SVG, or EOT files), and give them a font family name, like `Avenir` or `"Helvetica Neue"`. Use the same name for all font files associated with a given font family. Then, in your custom theme Sass, use the font family names just as you would normally in CSS, e.g. `$primaryFontFamily: "My Custom Font", Helvetica, sans-serif;`.
+
+
+## Custom theme field definitions
+
+A custom theme, like Atavist’s own themes, can present options to the user that are configurable on a project basis. Because these options set Sass variables defined in your theme, they can be used in practice to configure any aspect of a project a theme touches: colors, type styles, spacing, and more. 
+
+Custom theme fields are defined with JSON, like other fields (for a reference of field types and definition syntax, see [Field definitions](#)). With custom theme field definitions, there are a few things to keep in mind: 
+
+1. The top-level property name of a custom field should match a Sass variable name defined in your theme, without the dollar sign ($). If you define a value for `$primaryBackgroundColor` in your theme, the property in your field definition should be `primaryBackgroundColor`. 
+
+2. Within each field definition object, you must include a `context` property with the value `sass`. 
+
+3. When you define a field, the corresponding Sass variable in your theme must use the `!default` flag. This ensures the Sass will be compiled correctly. 
+
+### Example
+
+To allow those using your theme to choose a background color for each of their projects, you might include field definition JSON that looks like this: 
+
+```
+{
+	"primaryBackgroundColor": {
+		"type": "colorpicker",
+		"label": "Background color",
+		"default": "#ffffff",
+		"context": "sass"
+	}
+}
+```
+
+The corresponding bit from your theme’s Sass might look like this: 
+
+```
+$primaryBackgroundColor: #ffffff !default;
+```
