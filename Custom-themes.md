@@ -85,7 +85,7 @@ If you have webfont files on hand, you can upload the assets and use the fonts i
 
 A custom theme, like Atavist’s own themes, can present options to the user that are configurable on a project basis. Because these options set Sass variables defined in your theme, they can be used in practice to configure any aspect of a project a theme touches: colors, type styles, spacing, and more. 
 
-Custom theme fields are defined with JSON, like other fields (for a reference of field types and definition syntax, see [Field definitions](#)). With custom theme field definitions, there are a few things to keep in mind: 
+Custom theme fields are defined with JSON, like other fields (for a reference of field types and definition syntax, see [Field types](https://github.com/Atavist/developer/wiki/Custom-blocks-and-title-designs#field-types)). With custom theme field definitions, there are a few things to keep in mind: 
 
 1. The top-level property name of a custom field should match a Sass variable name defined in your theme, without the dollar sign ($). If you define a value for `$primaryBackgroundColor` in your theme, the property in your field definition should be `primaryBackgroundColor`. 
 
