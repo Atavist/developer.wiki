@@ -20,5 +20,26 @@ _Data_ allows unique data to be passed to the page at render time, allowing diff
 
 The Data object can be used to pass in arbitrary data which is accessible in the _Collection Template_ through Mustache tags. Here is an example in which a single _Collection Template_ is used for multiple routes, each with a different title to display. 
 
-Pick a custom key. Here we will use “custom_title.”
-In the template HTML area, reference the key in a Mustache tag: 
+1. Pick a custom key. Here we will use “custom_title.”
+2. In the template HTML area, reference the key in a Mustache tag: 
+3. On Settings->About, create a new route and define the custom key in the data object: 
+4. Repeat step three for any routes needed, and each one will display a the value of custom_title when rendered.
+
+##Using The Data Object: Library Parameters
+
+If you aren’t familiar with the basics of Collection Templates, including the library loop, please read this document first: http://help.atavist.com/developers:collections
+
+The Data object can also be used to pass in parameters to a _Collection Template’s_ library loops. This presents a problem, since library Mustache tags contain these parameters, and nested Mustache tagging in this case will fail. To get around this, library parameters should be added to a special object in the Data object named library_parameters. In the template, these parameters are referenced using {{= =}} syntax, instead of the usual {{ }} Mustache syntax. Here is an example in which a single _Collection Template_ is used by multiple routes, each of which displays only projects that have a particular tag assigned to them. 
+
+1. In the template HTML area, define a library loop. Note the syntax of the tag variable: 
+2. In the Data object for a route, define library_parameters, and add the tag parameter to it:
+
+The loop in this collection page should now display only projects with the “sports” tag assigned. 
+
+##Collection Routes And Story Slugs
+
+Every URL must be unique, so it stands to reason that collection routes can’t ever be the same as existing project URLs. Project URLs are settable on the main _Publish_ page. If a project had the URL “my-project” assigned, you would not be able to create a collection route with a route of “my-project,” and vice versa. 
+
+##Navigation Object
+
+A navigation array is made available to collections containing all defined collection routes, including the home. This can be used to render navigation. Here is an example of an implementation of this feature:
