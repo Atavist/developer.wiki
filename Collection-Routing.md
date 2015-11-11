@@ -4,7 +4,7 @@ On November 7, we deployed Collection Routing, a feature that enables the creati
 
 To use this feature, you must first request access from Atavist. After access has been granted, go to your Settings->About page (https://atavist.com/cms/settings/about). Here you’ll see an area titled “Collection Routing.”
 
-##Creating Routes: The Basics
+###Creating Routes: The Basics
 
 In the Collection Routing area, click the blue “+ Add” button to create a new route. There are four fields for every route: _path_, _label_, _template_ and _data_.
 
@@ -16,7 +16,7 @@ _Template_ allows you to select which _Collection Template_ will be used for the
 
 _Data_ allows unique data to be passed to the page at render time, allowing differentiation between multiple routes all using the same _Collection Template_. See below for more details.
 
-##Using The Data Object: Arbitrary Data
+###Using The Data Object: Arbitrary Data
 
 The Data object can be used to pass in arbitrary data which is accessible in the _Collection Template_ through Mustache tags. Here is an example in which a single _Collection Template_ is used for multiple routes, each with a different title to display. 
 
@@ -25,7 +25,7 @@ The Data object can be used to pass in arbitrary data which is accessible in the
 3. On Settings->About, create a new route and define the custom key in the data object: 
 4. Repeat step three for any routes needed, and each one will display a the value of custom_title when rendered.
 
-##Using The Data Object: Library Parameters
+###Using The Data Object: Library Parameters
 
 If you aren’t familiar with the basics of Collection Templates, including the library loop, please read this document first: http://help.atavist.com/developers:collections
 
@@ -36,10 +36,10 @@ The Data object can also be used to pass in parameters to a _Collection Template
 
 The loop in this collection page should now display only projects with the “sports” tag assigned. 
 
-##Collection Routes And Story Slugs
+###Collection Routes And Story Slugs
 
 Every URL must be unique, so it stands to reason that collection routes can’t ever be the same as existing project URLs. Project URLs are settable on the main _Publish_ page. If a project had the URL “my-project” assigned, you would not be able to create a collection route with a route of “my-project,” and vice versa. 
 
-##Navigation Object
+###Navigation Object
 
 A navigation array is made available to collections containing all defined collection routes, including the home. This can be used to render navigation. Here is an example of an implementation of this feature:
