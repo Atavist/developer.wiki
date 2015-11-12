@@ -29,7 +29,7 @@ The Data object can be used to pass in arbitrary data which is accessible in the
 
 ###Using The Data Object: Library Parameters
 
-If you aren’t familiar with the basics of Collection Templates, including the library loop, please read this document first: (http://help.atavist.com/developers:collections).
+If you aren’t familiar with the basics of Collection Templates, including the library loop, please read this document first: http://help.atavist.com/developers:collections.
 
 The Data object can also be used to pass in parameters to a _Collection Template’s_ library loops. This presents a problem, since library Mustache tags contain these parameters, and nested Mustache tagging in this case will fail. To get around this, library parameters should be added to a special object in the Data object named **library_parameters**. In the template, these parameters are referenced using {{= =}} syntax, instead of the usual {{ }} Mustache syntax. Here is an example in which a single _Collection Template_ is used by multiple routes, each of which displays only projects that have a particular tag assigned to them. 
 
