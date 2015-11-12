@@ -29,8 +29,7 @@ The Data object can be used to pass in arbitrary data which is accessible in the
   <h1>{{custom_title}}</h1>
 </body>
 </html>
-```
-3. On Settings->About, create a new route and define the custom key in the data object: 
+```3. On Settings->About, create a new route and define the custom key in the data object: 
 4. Repeat step three for any routes needed, and each one will display a the value of custom_title when rendered.
 
 ###Using The Data Object: Library Parameters
