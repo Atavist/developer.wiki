@@ -4,6 +4,8 @@ On November 7, we deployed Collection Routing, a feature that enables the creati
 
 To use this feature, you must first request access from Atavist. After access has been granted, go to your Settings->About page (https://atavist.com/cms/settings/about). Here you’ll see an area titled “Collection Routing.”
 
+![](https://github.com/Atavist/developer/blob/master/images/cr_01.jpg)
+
 ###Creating Routes: The Basics
 
 In the Collection Routing area, click the blue “+ Add” button to create a new route. There are four fields for every route: _path_, _label_, _template_ and _data_.
