@@ -85,10 +85,10 @@ For more information, see “[Dom Distribution](https://www.polymer-project.org/
 
 When creating a navigation type, you'll need to account for the four different elements Atavist will insert in your navigation component’s local DOM: 
 
-`article` — Contains the entirety of the project’s content, including the project title design. Articles can have one of two pagination styles, "Scroll" and "Paginate." You can choose to support one or both. 
-`.nav-story-title` — A `<div>` containing the project's title, wrapped in a link that, when clicked, will take the user back to the project's title design.
-`.nav-chapter-list` — An `<ol>` element that lists the project’s sections. Each item is linked so that, when clicked, it will take the user to the selected section. 
-`.story-icons` — A web component that includes the Atavist logo and any social sharing icons that apply to the current project. 
+ - `article` — Contains the entirety of the project’s content, including the project title design. Articles can have one of two pagination styles, "Scroll" and "Paginate." You can choose to support one or both. 
+ - `.nav-story-title` — A `<div>` containing the project's title, wrapped in a link that, when clicked, will take the user back to the project's title design.
+ - `.nav-chapter-list` — An `<ol>` element that lists the project’s sections. Each item is linked so that, when clicked, it will take the user to the selected section. 
+ - `.story-icons` — A web component that includes the Atavist logo and any social sharing icons that apply to the current project. 
 
 These elements can be included via a `<content`> tag, as described above. To opt out of including any of these elements, use `<content>` tags with specific `select` attributes, so that only those elements you’d like to include are selected. Be sure to include, at minimum, the `article` element, via either a `<content select="article"></content>` tag or an all-inclusive `<content></content>` tag. If you don't, your projects will appear empty. 
 
