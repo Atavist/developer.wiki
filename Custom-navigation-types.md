@@ -1,6 +1,6 @@
 # Custom navigation types
 
-Custom navigation types wrap a project’s content, allowing for unique headers, footers, social share icons, chapter lists, and more. Like custom blocks and title designs, navigation types are web components built with Polymer, consisting of markup, styles, a Polymer element definition, and some JSON that describes what aspects of the navigation type are configurable by users. 
+Custom navigation types wrap a project’s content, allowing for unique headers, footers, social share icons, chapter lists, and more. Like custom blocks and title designs, navigation types are web components built with Polymer, consisting of [markup](https://github.com/Atavist/developer/wiki/Custom-blocks-and-title-designs#markup--html), [styles](https://github.com/Atavist/developer/wiki/Custom-blocks-and-title-designs#styles--sass), a [Polymer element definition](https://github.com/Atavist/developer/wiki/Custom-blocks-and-title-designs#custom-element-registration--javascript), and [some JSON](https://github.com/Atavist/developer/wiki/Custom-blocks-and-title-designs#editable-field-definition--json) that describes what aspects of the navigation type are configurable by users. 
 
 If you haven't built a custom block before, review the [custom blocks and title designs getting started guide](https://github.com/Atavist/developer/wiki/Custom-blocks-and-title-designs), which describes the core concepts involved in building a Polymer web component within Atavist.
 
@@ -78,6 +78,8 @@ If, for example, you expect the light DOM to include an `<h1>` tag and a `<p>` t
     <content select="p"></content>
 </div>
 ```
+
+For more information, see “[Dom Distribution](https://www.polymer-project.org/1.0/docs/devguide/local-dom.html#dom-distribution),” from the Polymer docs.
 
 ### Atavist project content
 
