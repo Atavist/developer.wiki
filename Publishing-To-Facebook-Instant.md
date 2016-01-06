@@ -49,4 +49,5 @@ For example, an image block with an asset and a caption could be handled as foll
 
 If you wish to completely exclude a custom block from Facebook Instant, check **Exclude From Facebook Instant** instead of populating the template field. 
 
-_Important: Note that any changes to Custom Block handling will require republishing all stories that use them. _
+_Important: Note that any changes to Custom Block handling will require republishing all stories that use them._
+
