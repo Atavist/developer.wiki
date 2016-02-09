@@ -31,10 +31,10 @@ The Data object can be used to pass in arbitrary data which is accessible in the
 
 If you aren’t familiar with the basics of Collection Templates, including the library loop, please read this document first: http://help.atavist.com/developers:collections.
 
-The Data object can also be used to pass in parameters to a _Collection Template’s_ library loops. This presents a problem, since library Mustache tags contain these parameters, and nested Mustache tagging in this case will fail. To get around this, library parameters should be added to a special object in the Data object named **library_parameters**. In the template, these parameters are referenced using {{= =}} syntax, instead of the usual {{ }} Mustache syntax. Here is an example in which a single _Collection Template_ is used by multiple routes, each of which displays only projects that have a particular tag assigned to them. 
+The Data object can also be used to pass in parameters to a _Collection Template’s_ library loops. This presents a problem, since library Mustache tags contain these parameters, and nested Mustache tagging in this case will fail. To get around this, library parameters should be added to a special object in the Data object named **library_params**. In the template, these parameters are referenced using {{= =}} syntax, instead of the usual {{ }} Mustache syntax. Here is an example in which a single _Collection Template_ is used by multiple routes, each of which displays only projects that have a particular tag assigned to them. 
 
 1. In the template HTML area, define a library loop. Note the syntax of the tag variable: ![](https://github.com/Atavist/developer/blob/master/images/cr_04.jpg)
-2. In the Data object for a route, define library_parameters, and add the tag parameter to it: ![](https://github.com/Atavist/developer/blob/master/images/cr_05.jpg)
+2. In the Data object for a route, define library_params, and add the tag parameter to it: ![](https://github.com/Atavist/developer/blob/master/images/cr_05.jpg)
 
 The loop in this collection page should now display only projects with the “sports” tag assigned. 
 
