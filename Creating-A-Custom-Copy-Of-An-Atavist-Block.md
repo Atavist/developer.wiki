@@ -9,7 +9,7 @@ http://atavist.com/static/bower_components/atavist-simple-image/script.js
 http://atavist.com/static/bower_components/atavist-simple-image/style.css
 http://atavist.com/static/bower_components/atavist-simple-image/config.json
 
-3) Create a Custom Block, here: 
+3) Create a Custom Block, here: https://atavist.com/cms/template/add_block
 
 4) Paste the contents of http://atavist.com/static/bower_components/atavist-simple-image/index.html into the HTML area. 
 
