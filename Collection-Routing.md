@@ -42,6 +42,10 @@ The loop in this collection page should now display only projects with the “sp
 
 Every URL must be unique, so it stands to reason that collection routes can’t ever be the same as existing project URLs. Project URLs are settable on the main _Publish_ page. If a project had the URL “my-project” assigned, you would not be able to create a collection route with a route of “my-project,” and vice versa. 
 
+###Special Case: The Root
+
+A collection route can be created for your root collection: https://your-domain.atavist.com. To do this, create a normal route using this PATH: `{root}`. Note that if a root route exists, the template specified takes precedence over the `COLLECTION TEMPLATE` field defined outside of Collection Routing.
+
 ###Navigation Object
 
 A navigation array is made available to collections containing all defined collection routes, including the home. This can be used to render navigation. Here is an example of an implementation of this feature:
