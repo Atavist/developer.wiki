@@ -43,13 +43,11 @@ This will allow URL query string parameters to be accessed and used in the templ
 
 And, display a loop of matching projects with this:
 
-```
-<ul>
+```<ul>
 {{#library search="{{= search =}}"}}
   <li><a href="{{url}}">{{{title}}}</a></li>
 {{/library}}
-</ul>
-```
+</ul>```
 
 
 ###Using The Data Object: Library Parameters
