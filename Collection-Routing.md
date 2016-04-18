@@ -27,6 +27,30 @@ The Data object can be used to pass in arbitrary data which is accessible in the
 3. On Settings->About, create a new route and define the custom key in the data object: ![](https://github.com/Atavist/developer/blob/master/images/cr_03.jpg)
 4. Repeat step three for any routes needed, and each one will display a the value of custom_title when rendered.
 
+###Using The Data Object: Request Parameters
+
+The Data object can be used to allow Request variables to be passed through to the _Collection Template_. Add an array to your Data object named **request_params**. This should be an array of parameter names. For example:
+
+```
+{
+  "request_params": ["search"]
+}
+```
+
+This will allow URL query string parameters to be accessed and used in the template. In this example, if the URL were `https://myorg.atavist.com/my-search-route?search=My+Search+Term`, you could display it in the template with this:
+
+```<h1>{{search}}</h1>```
+
+And, display a loop of matching projects with this:
+
+```
+<ul>
+{{#library search="{{= search =}}"}}
+  <li><a href="{{url}}">{{{title}}}</a></li>
+{{/library}}
+</ul>
+```
+
 ###Using The Data Object: Library Parameters
 
 If you aren’t familiar with the basics of Collection Templates, including the library loop, please read this document first: http://help.atavist.com/developers:collections.
