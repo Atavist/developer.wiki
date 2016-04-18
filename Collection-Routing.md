@@ -39,16 +39,19 @@ The Data object can be used to allow Request variables to be passed through to t
 
 This will allow URL query string parameters to be accessed and used in the template. In this example, if the URL were `https://myorg.atavist.com/my-search-route?search=My+Search+Term`, you could display it in the template with this:
 
-```<h1>{{search}}</h1>```
+```
+<h1>{{search}}</h1>
+```
 
 And, display a loop of matching projects with this:
 
-```<ul>
+```
+<ul>
 {{#library search="{{= search =}}"}}
   <li><a href="{{url}}">{{{title}}}</a></li>
 {{/library}}
-</ul>```
-
+</ul>
+```
 
 ###Using The Data Object: Library Parameters
 
