@@ -51,6 +51,7 @@ And, display a loop of matching projects with this:
 </ul>
 ```
 
+
 ###Using The Data Object: Library Parameters
 
 If you aren’t familiar with the basics of Collection Templates, including the library loop, please read this document first: http://help.atavist.com/developers:collections.
