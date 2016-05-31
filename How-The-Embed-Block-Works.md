@@ -28,6 +28,7 @@ Its generally easy to add new services to this list, although we are cautious ab
 - [Disqus](https://disqus.com/)
 - [Facebook Comments](https://developers.facebook.com/docs/plugins/comments)
 - [Tableau](http://www.tableau.com/)
+- [HSTRY] (https://www.hstry.co/)
 
 ## Performance
 Embeds can have an unexpected impact on the performance of a project. Some are lean, others are performance hogs, and by their nature we have no control over these factors. Because of this if use of embeds seems to be causing a project to behave poorly — jerky scrolling, crashes, etc — our best suggestion will be to remove it, or to reduce the number of other embeds in the project. 
